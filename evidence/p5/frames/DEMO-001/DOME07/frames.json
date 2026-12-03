@@ -31,129 +31,354 @@
         }
       },
       "scene": {
-        "mode": "webgl_mesh",
+        "kind": "dome_scene",
+        "title": "穹顶七层 · 海下观测站剖面",
+        "objects": [
+          {
+            "id": "dome_shell",
+            "type": "sphere",
+            "size": [
+              10.5,
+              7,
+              10.5
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2a4a6a",
+            "wireframe": true,
+            "opacity": 0.35
+          },
+          {
+            "id": "deck_0",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_0",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -6.3,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_1",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -4.8,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_1",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -4.1,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_2",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -2.5999999999999996,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_2",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -1.8999999999999997,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_3",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -0.39999999999999947,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_3",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              0.3000000000000005,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_4",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              1.8000000000000007,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_4",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              2.500000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_5",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              4.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_5",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              4.7,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_6",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              6.200000000000001,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_6",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              6.900000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "shaft",
+            "type": "cylinder",
+            "size": [
+              0.8,
+              14,
+              0.8
+            ],
+            "position": [
+              3.2,
+              0,
+              0
+            ],
+            "color": "#7F77DD",
+            "wireframe": true,
+            "opacity": 0.5
+          },
+          {
+            "id": "water",
+            "type": "plane",
+            "size": [
+              21,
+              21
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#378ADD",
+            "opacity": 0.35,
+            "rotate_flat": true
+          },
+          {
+            "id": "airlock",
+            "type": "cylinder",
+            "size": [
+              1.2,
+              0.3,
+              1.2
+            ],
+            "position": [
+              0,
+              7,
+              0
+            ],
+            "color": "#888780",
+            "highlight": false,
+            "label": "AIRLOCK"
+          },
+          {
+            "id": "progress",
+            "type": "box",
+            "size": [
+              0.4,
+              7.0,
+              0.4
+            ],
+            "position": [
+              -4.2,
+              -7,
+              0
+            ],
+            "color": "#9FE1CB",
+            "label": "ESCAPE"
+          }
+        ],
         "camera": {
-          "type": "perspective",
-          "fov": 45,
           "position": [
-            9.48,
-            5.5,
-            8
+            14,
+            7,
+            18
           ],
           "look_at": [
-            3.24,
-            1.5,
+            0,
+            0,
             0
-          ]
+          ],
+          "fov": 45
         },
         "lights": [
           {
             "type": "ambient",
-            "color": "#404050",
-            "intensity": 0.6
+            "color": "#304050",
+            "intensity": 0.8
           },
           {
             "type": "directional",
-            "color": "#ffffff",
-            "intensity": 1.1,
+            "color": "#bcd8ff",
+            "intensity": 1.2,
             "position": [
-              5,
-              10,
-              7
+              8,
+              14,
+              10
             ]
           }
         ],
-        "meshes": [
-          {
-            "id": "axis_0",
-            "label": "escape",
-            "type": "box",
-            "size": [
-              1.0,
-              2.68,
-              1.0
-            ],
-            "position": [
-              0.0,
-              1.34,
-              0
-            ],
-            "color": "#7F77DD",
-            "highlight": true,
-            "before": 12,
-            "after": 28,
-            "sign": "up"
-          },
-          {
-            "id": "axis_1",
-            "label": "oxygen",
-            "type": "box",
-            "size": [
-              1.0,
-              7.0,
-              1.0
-            ],
-            "position": [
-              1.8,
-              3.5,
-              0
-            ],
-            "color": "#1D9E75",
-            "highlight": false,
-            "before": 100,
-            "after": 100,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_2",
-            "label": "bulkheads",
-            "type": "box",
-            "size": [
-              1.0,
-              1.0,
-              1.0
-            ],
-            "position": [
-              3.6,
-              0.5,
-              0
-            ],
-            "color": "#D85A30",
-            "highlight": false,
-            "before": 0,
-            "after": 0,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_3",
-            "label": "depth",
-            "type": "box",
-            "size": [
-              1.0,
-              1.42,
-              1.0
-            ],
-            "position": [
-              5.4,
-              0.71,
-              0
-            ],
-            "color": "#BA7517",
-            "highlight": false,
-            "before": 7,
-            "after": 7,
-            "sign": "flat"
-          }
-        ],
-        "ground": {
-          "id": "ground",
-          "type": "plane",
-          "size": [
-            11.2,
-            5.4
-          ],
-          "color": "#1a1a22"
-        },
         "hud": {
           "instance_id": "DOME07",
           "tick": 1,
@@ -168,7 +393,6 @@
             "depth": 7
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -200,129 +424,354 @@
         }
       },
       "scene": {
-        "mode": "webgl_mesh",
+        "kind": "dome_scene",
+        "title": "穹顶七层 · 海下观测站剖面",
+        "objects": [
+          {
+            "id": "dome_shell",
+            "type": "sphere",
+            "size": [
+              10.5,
+              7,
+              10.5
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2a4a6a",
+            "wireframe": true,
+            "opacity": 0.35
+          },
+          {
+            "id": "deck_0",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_0",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -6.3,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": true,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_1",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -4.8,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_1",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -4.1,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_2",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -2.5999999999999996,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_2",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -1.8999999999999997,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_3",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -0.39999999999999947,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_3",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              0.3000000000000005,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_4",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              1.8000000000000007,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_4",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              2.500000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_5",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              4.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_5",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              4.7,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_6",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              6.200000000000001,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_6",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              6.900000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "shaft",
+            "type": "cylinder",
+            "size": [
+              0.8,
+              14,
+              0.8
+            ],
+            "position": [
+              3.2,
+              0,
+              0
+            ],
+            "color": "#7F77DD",
+            "wireframe": true,
+            "opacity": 0.5
+          },
+          {
+            "id": "water",
+            "type": "plane",
+            "size": [
+              21,
+              21
+            ],
+            "position": [
+              0,
+              -4.12,
+              0
+            ],
+            "color": "#378ADD",
+            "opacity": 0.35,
+            "rotate_flat": true
+          },
+          {
+            "id": "airlock",
+            "type": "cylinder",
+            "size": [
+              1.2,
+              0.3,
+              1.2
+            ],
+            "position": [
+              0,
+              7,
+              0
+            ],
+            "color": "#888780",
+            "highlight": false,
+            "label": "AIRLOCK"
+          },
+          {
+            "id": "progress",
+            "type": "box",
+            "size": [
+              0.4,
+              3.0,
+              0.4
+            ],
+            "position": [
+              -4.2,
+              -7,
+              0
+            ],
+            "color": "#9FE1CB",
+            "label": "ESCAPE"
+          }
+        ],
         "camera": {
-          "type": "perspective",
-          "fov": 45,
           "position": [
-            9.48,
-            5.5,
-            8
+            14,
+            7,
+            18
           ],
           "look_at": [
-            3.24,
-            1.5,
+            0,
+            0,
             0
-          ]
+          ],
+          "fov": 45
         },
         "lights": [
           {
             "type": "ambient",
-            "color": "#404050",
-            "intensity": 0.6
+            "color": "#304050",
+            "intensity": 0.8
           },
           {
             "type": "directional",
-            "color": "#ffffff",
-            "intensity": 1.1,
+            "color": "#bcd8ff",
+            "intensity": 1.2,
             "position": [
-              5,
-              10,
-              7
+              8,
+              14,
+              10
             ]
           }
         ],
-        "meshes": [
-          {
-            "id": "axis_0",
-            "label": "escape",
-            "type": "box",
-            "size": [
-              1.0,
-              1.72,
-              1.0
-            ],
-            "position": [
-              0.0,
-              0.86,
-              0
-            ],
-            "color": "#7F77DD",
-            "highlight": false,
-            "before": 12,
-            "after": 12,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_1",
-            "label": "oxygen",
-            "type": "box",
-            "size": [
-              1.0,
-              5.56,
-              1.0
-            ],
-            "position": [
-              1.8,
-              2.78,
-              0
-            ],
-            "color": "#1D9E75",
-            "highlight": true,
-            "before": 100,
-            "after": 76,
-            "sign": "down"
-          },
-          {
-            "id": "axis_2",
-            "label": "bulkheads",
-            "type": "box",
-            "size": [
-              1.0,
-              1.0,
-              1.0
-            ],
-            "position": [
-              3.6,
-              0.5,
-              0
-            ],
-            "color": "#D85A30",
-            "highlight": false,
-            "before": 0,
-            "after": 0,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_3",
-            "label": "depth",
-            "type": "box",
-            "size": [
-              1.0,
-              1.42,
-              1.0
-            ],
-            "position": [
-              5.4,
-              0.71,
-              0
-            ],
-            "color": "#BA7517",
-            "highlight": false,
-            "before": 7,
-            "after": 7,
-            "sign": "flat"
-          }
-        ],
-        "ground": {
-          "id": "ground",
-          "type": "plane",
-          "size": [
-            11.2,
-            5.4
-          ],
-          "color": "#1a1a22"
-        },
         "hud": {
           "instance_id": "DOME07",
           "tick": 2,
@@ -337,7 +786,6 @@
             "depth": 7
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -369,129 +817,354 @@
         }
       },
       "scene": {
-        "mode": "webgl_mesh",
+        "kind": "dome_scene",
+        "title": "穹顶七层 · 海下观测站剖面",
+        "objects": [
+          {
+            "id": "dome_shell",
+            "type": "sphere",
+            "size": [
+              10.5,
+              7,
+              10.5
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2a4a6a",
+            "wireframe": true,
+            "opacity": 0.35
+          },
+          {
+            "id": "deck_0",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#222a34",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_0",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -6.3,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_1",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -4.8,
+              0
+            ],
+            "color": "#222a34",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_1",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -4.1,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_2",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -2.5999999999999996,
+              0
+            ],
+            "color": "#222a34",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_2",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -1.8999999999999997,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_3",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -0.39999999999999947,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_3",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              0.3000000000000005,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_4",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              1.8000000000000007,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_4",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              2.500000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_5",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              4.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_5",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              4.7,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_6",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              6.200000000000001,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_6",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              6.900000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "shaft",
+            "type": "cylinder",
+            "size": [
+              0.8,
+              14,
+              0.8
+            ],
+            "position": [
+              3.2,
+              0,
+              0
+            ],
+            "color": "#7F77DD",
+            "wireframe": true,
+            "opacity": 0.5
+          },
+          {
+            "id": "water",
+            "type": "plane",
+            "size": [
+              21,
+              21
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#378ADD",
+            "opacity": 0.35,
+            "rotate_flat": true
+          },
+          {
+            "id": "airlock",
+            "type": "cylinder",
+            "size": [
+              1.2,
+              0.3,
+              1.2
+            ],
+            "position": [
+              0,
+              7,
+              0
+            ],
+            "color": "#888780",
+            "highlight": false,
+            "label": "AIRLOCK"
+          },
+          {
+            "id": "progress",
+            "type": "box",
+            "size": [
+              0.4,
+              3.0,
+              0.4
+            ],
+            "position": [
+              -4.2,
+              -7,
+              0
+            ],
+            "color": "#9FE1CB",
+            "label": "ESCAPE"
+          }
+        ],
         "camera": {
-          "type": "perspective",
-          "fov": 45,
           "position": [
-            9.48,
-            5.5,
-            8
+            14,
+            7,
+            18
           ],
           "look_at": [
-            3.24,
-            1.5,
+            0,
+            0,
             0
-          ]
+          ],
+          "fov": 45
         },
         "lights": [
           {
             "type": "ambient",
-            "color": "#404050",
-            "intensity": 0.6
+            "color": "#304050",
+            "intensity": 0.8
           },
           {
             "type": "directional",
-            "color": "#ffffff",
-            "intensity": 1.1,
+            "color": "#bcd8ff",
+            "intensity": 1.2,
             "position": [
-              5,
-              10,
-              7
+              8,
+              14,
+              10
             ]
           }
         ],
-        "meshes": [
-          {
-            "id": "axis_0",
-            "label": "escape",
-            "type": "box",
-            "size": [
-              1.0,
-              1.72,
-              1.0
-            ],
-            "position": [
-              0.0,
-              0.86,
-              0
-            ],
-            "color": "#7F77DD",
-            "highlight": false,
-            "before": 12,
-            "after": 12,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_1",
-            "label": "oxygen",
-            "type": "box",
-            "size": [
-              1.0,
-              7.0,
-              1.0
-            ],
-            "position": [
-              1.8,
-              3.5,
-              0
-            ],
-            "color": "#1D9E75",
-            "highlight": false,
-            "before": 100,
-            "after": 100,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_2",
-            "label": "bulkheads",
-            "type": "box",
-            "size": [
-              1.0,
-              1.0,
-              1.0
-            ],
-            "position": [
-              3.6,
-              0.5,
-              0
-            ],
-            "color": "#D85A30",
-            "highlight": false,
-            "before": 0,
-            "after": 0,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_3",
-            "label": "depth",
-            "type": "box",
-            "size": [
-              1.0,
-              1.24,
-              1.0
-            ],
-            "position": [
-              5.4,
-              0.62,
-              0
-            ],
-            "color": "#BA7517",
-            "highlight": true,
-            "before": 7,
-            "after": 4,
-            "sign": "down"
-          }
-        ],
-        "ground": {
-          "id": "ground",
-          "type": "plane",
-          "size": [
-            11.2,
-            5.4
-          ],
-          "color": "#1a1a22"
-        },
         "hud": {
           "instance_id": "DOME07",
           "tick": 3,
@@ -506,7 +1179,6 @@
             "depth": 4
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -538,129 +1210,354 @@
         }
       },
       "scene": {
-        "mode": "webgl_mesh",
+        "kind": "dome_scene",
+        "title": "穹顶七层 · 海下观测站剖面",
+        "objects": [
+          {
+            "id": "dome_shell",
+            "type": "sphere",
+            "size": [
+              10.5,
+              7,
+              10.5
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2a4a6a",
+            "wireframe": true,
+            "opacity": 0.35
+          },
+          {
+            "id": "deck_0",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_0",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -6.3,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": true,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_1",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -4.8,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_1",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -4.1,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_2",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -2.5999999999999996,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_2",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -1.8999999999999997,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_3",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -0.39999999999999947,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_3",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              0.3000000000000005,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_4",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              1.8000000000000007,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_4",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              2.500000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_5",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              4.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_5",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              4.7,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_6",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              6.200000000000001,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_6",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              6.900000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "shaft",
+            "type": "cylinder",
+            "size": [
+              0.8,
+              14,
+              0.8
+            ],
+            "position": [
+              3.2,
+              0,
+              0
+            ],
+            "color": "#7F77DD",
+            "wireframe": true,
+            "opacity": 0.5
+          },
+          {
+            "id": "water",
+            "type": "plane",
+            "size": [
+              21,
+              21
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#378ADD",
+            "opacity": 0.35,
+            "rotate_flat": true
+          },
+          {
+            "id": "airlock",
+            "type": "cylinder",
+            "size": [
+              1.2,
+              0.3,
+              1.2
+            ],
+            "position": [
+              0,
+              7,
+              0
+            ],
+            "color": "#888780",
+            "highlight": false,
+            "label": "AIRLOCK"
+          },
+          {
+            "id": "progress",
+            "type": "box",
+            "size": [
+              0.4,
+              10.0,
+              0.4
+            ],
+            "position": [
+              -4.2,
+              -7,
+              0
+            ],
+            "color": "#9FE1CB",
+            "label": "ESCAPE"
+          }
+        ],
         "camera": {
-          "type": "perspective",
-          "fov": 45,
           "position": [
-            9.48,
-            5.5,
-            8
+            14,
+            7,
+            18
           ],
           "look_at": [
-            3.24,
-            1.5,
+            0,
+            0,
             0
-          ]
+          ],
+          "fov": 45
         },
         "lights": [
           {
             "type": "ambient",
-            "color": "#404050",
-            "intensity": 0.6
+            "color": "#304050",
+            "intensity": 0.8
           },
           {
             "type": "directional",
-            "color": "#ffffff",
-            "intensity": 1.1,
+            "color": "#bcd8ff",
+            "intensity": 1.2,
             "position": [
-              5,
-              10,
-              7
+              8,
+              14,
+              10
             ]
           }
         ],
-        "meshes": [
-          {
-            "id": "axis_0",
-            "label": "escape",
-            "type": "box",
-            "size": [
-              1.0,
-              3.4,
-              1.0
-            ],
-            "position": [
-              0.0,
-              1.7,
-              0
-            ],
-            "color": "#7F77DD",
-            "highlight": true,
-            "before": 12,
-            "after": 40,
-            "sign": "up"
-          },
-          {
-            "id": "axis_1",
-            "label": "oxygen",
-            "type": "box",
-            "size": [
-              1.0,
-              7.0,
-              1.0
-            ],
-            "position": [
-              1.8,
-              3.5,
-              0
-            ],
-            "color": "#1D9E75",
-            "highlight": false,
-            "before": 100,
-            "after": 100,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_2",
-            "label": "bulkheads",
-            "type": "box",
-            "size": [
-              1.0,
-              1.0,
-              1.0
-            ],
-            "position": [
-              3.6,
-              0.5,
-              0
-            ],
-            "color": "#D85A30",
-            "highlight": false,
-            "before": 0,
-            "after": 0,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_3",
-            "label": "depth",
-            "type": "box",
-            "size": [
-              1.0,
-              1.42,
-              1.0
-            ],
-            "position": [
-              5.4,
-              0.71,
-              0
-            ],
-            "color": "#BA7517",
-            "highlight": false,
-            "before": 7,
-            "after": 7,
-            "sign": "flat"
-          }
-        ],
-        "ground": {
-          "id": "ground",
-          "type": "plane",
-          "size": [
-            11.2,
-            5.4
-          ],
-          "color": "#1a1a22"
-        },
         "hud": {
           "instance_id": "DOME07",
           "tick": 4,
@@ -675,7 +1572,6 @@
             "depth": 7
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -707,129 +1603,354 @@
         }
       },
       "scene": {
-        "mode": "webgl_mesh",
+        "kind": "dome_scene",
+        "title": "穹顶七层 · 海下观测站剖面",
+        "objects": [
+          {
+            "id": "dome_shell",
+            "type": "sphere",
+            "size": [
+              10.5,
+              7,
+              10.5
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2a4a6a",
+            "wireframe": true,
+            "opacity": 0.35
+          },
+          {
+            "id": "deck_0",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_0",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -6.3,
+              2.0
+            ],
+            "color": "#E24B4A",
+            "highlight": false,
+            "label": "SEALED"
+          },
+          {
+            "id": "deck_1",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -4.8,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_1",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -4.1,
+              2.0
+            ],
+            "color": "#E24B4A",
+            "highlight": false,
+            "label": "SEALED"
+          },
+          {
+            "id": "deck_2",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -2.5999999999999996,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_2",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -1.8999999999999997,
+              2.0
+            ],
+            "color": "#E24B4A",
+            "highlight": false,
+            "label": "SEALED"
+          },
+          {
+            "id": "deck_3",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -0.39999999999999947,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_3",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              0.3000000000000005,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_4",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              1.8000000000000007,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_4",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              2.500000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_5",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              4.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_5",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              4.7,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_6",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              6.200000000000001,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_6",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              6.900000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "shaft",
+            "type": "cylinder",
+            "size": [
+              0.8,
+              14,
+              0.8
+            ],
+            "position": [
+              3.2,
+              0,
+              0
+            ],
+            "color": "#7F77DD",
+            "wireframe": true,
+            "opacity": 0.5
+          },
+          {
+            "id": "water",
+            "type": "plane",
+            "size": [
+              21,
+              21
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#378ADD",
+            "opacity": 0.35,
+            "rotate_flat": true
+          },
+          {
+            "id": "airlock",
+            "type": "cylinder",
+            "size": [
+              1.2,
+              0.3,
+              1.2
+            ],
+            "position": [
+              0,
+              7,
+              0
+            ],
+            "color": "#888780",
+            "highlight": false,
+            "label": "AIRLOCK"
+          },
+          {
+            "id": "progress",
+            "type": "box",
+            "size": [
+              0.4,
+              3.0,
+              0.4
+            ],
+            "position": [
+              -4.2,
+              -7,
+              0
+            ],
+            "color": "#9FE1CB",
+            "label": "ESCAPE"
+          }
+        ],
         "camera": {
-          "type": "perspective",
-          "fov": 45,
           "position": [
-            9.48,
-            5.5,
-            8
+            14,
+            7,
+            18
           ],
           "look_at": [
-            3.24,
-            1.5,
+            0,
+            0,
             0
-          ]
+          ],
+          "fov": 45
         },
         "lights": [
           {
             "type": "ambient",
-            "color": "#404050",
-            "intensity": 0.6
+            "color": "#304050",
+            "intensity": 0.8
           },
           {
             "type": "directional",
-            "color": "#ffffff",
-            "intensity": 1.1,
+            "color": "#bcd8ff",
+            "intensity": 1.2,
             "position": [
-              5,
-              10,
-              7
+              8,
+              14,
+              10
             ]
           }
         ],
-        "meshes": [
-          {
-            "id": "axis_0",
-            "label": "escape",
-            "type": "box",
-            "size": [
-              1.0,
-              1.72,
-              1.0
-            ],
-            "position": [
-              0.0,
-              0.86,
-              0
-            ],
-            "color": "#7F77DD",
-            "highlight": false,
-            "before": 12,
-            "after": 12,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_1",
-            "label": "oxygen",
-            "type": "box",
-            "size": [
-              1.0,
-              7.0,
-              1.0
-            ],
-            "position": [
-              1.8,
-              3.5,
-              0
-            ],
-            "color": "#1D9E75",
-            "highlight": false,
-            "before": 100,
-            "after": 100,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_2",
-            "label": "bulkheads",
-            "type": "box",
-            "size": [
-              1.0,
-              1.18,
-              1.0
-            ],
-            "position": [
-              3.6,
-              0.59,
-              0
-            ],
-            "color": "#D85A30",
-            "highlight": true,
-            "before": 0,
-            "after": 3,
-            "sign": "up"
-          },
-          {
-            "id": "axis_3",
-            "label": "depth",
-            "type": "box",
-            "size": [
-              1.0,
-              1.42,
-              1.0
-            ],
-            "position": [
-              5.4,
-              0.71,
-              0
-            ],
-            "color": "#BA7517",
-            "highlight": false,
-            "before": 7,
-            "after": 7,
-            "sign": "flat"
-          }
-        ],
-        "ground": {
-          "id": "ground",
-          "type": "plane",
-          "size": [
-            11.2,
-            5.4
-          ],
-          "color": "#1a1a22"
-        },
         "hud": {
           "instance_id": "DOME07",
           "tick": 5,
@@ -844,7 +1965,6 @@
             "depth": 7
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -876,129 +1996,354 @@
         }
       },
       "scene": {
-        "mode": "webgl_mesh",
+        "kind": "dome_scene",
+        "title": "穹顶七层 · 海下观测站剖面",
+        "objects": [
+          {
+            "id": "dome_shell",
+            "type": "sphere",
+            "size": [
+              10.5,
+              7,
+              10.5
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2a4a6a",
+            "wireframe": true,
+            "opacity": 0.35
+          },
+          {
+            "id": "deck_0",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_0",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -6.3,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": true,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_1",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -4.8,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_1",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -4.1,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_2",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -2.5999999999999996,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_2",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -1.8999999999999997,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_3",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -0.39999999999999947,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_3",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              0.3000000000000005,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_4",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              1.8000000000000007,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_4",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              2.500000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_5",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              4.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_5",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              4.7,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_6",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              6.200000000000001,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_6",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              6.900000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "shaft",
+            "type": "cylinder",
+            "size": [
+              0.8,
+              14,
+              0.8
+            ],
+            "position": [
+              3.2,
+              0,
+              0
+            ],
+            "color": "#7F77DD",
+            "wireframe": true,
+            "opacity": 0.5
+          },
+          {
+            "id": "water",
+            "type": "plane",
+            "size": [
+              21,
+              21
+            ],
+            "position": [
+              0,
+              5.0,
+              0
+            ],
+            "color": "#378ADD",
+            "opacity": 0.35,
+            "rotate_flat": true
+          },
+          {
+            "id": "airlock",
+            "type": "cylinder",
+            "size": [
+              1.2,
+              0.3,
+              1.2
+            ],
+            "position": [
+              0,
+              7,
+              0
+            ],
+            "color": "#888780",
+            "highlight": false,
+            "label": "AIRLOCK"
+          },
+          {
+            "id": "progress",
+            "type": "box",
+            "size": [
+              0.4,
+              3.0,
+              0.4
+            ],
+            "position": [
+              -4.2,
+              -7,
+              0
+            ],
+            "color": "#9FE1CB",
+            "label": "ESCAPE"
+          }
+        ],
         "camera": {
-          "type": "perspective",
-          "fov": 45,
           "position": [
-            9.48,
-            5.5,
-            8
+            14,
+            7,
+            18
           ],
           "look_at": [
-            3.24,
-            1.5,
+            0,
+            0,
             0
-          ]
+          ],
+          "fov": 45
         },
         "lights": [
           {
             "type": "ambient",
-            "color": "#404050",
-            "intensity": 0.6
+            "color": "#304050",
+            "intensity": 0.8
           },
           {
             "type": "directional",
-            "color": "#ffffff",
-            "intensity": 1.1,
+            "color": "#bcd8ff",
+            "intensity": 1.2,
             "position": [
-              5,
-              10,
-              7
+              8,
+              14,
+              10
             ]
           }
         ],
-        "meshes": [
-          {
-            "id": "axis_0",
-            "label": "escape",
-            "type": "box",
-            "size": [
-              1.0,
-              1.72,
-              1.0
-            ],
-            "position": [
-              0.0,
-              0.86,
-              0
-            ],
-            "color": "#7F77DD",
-            "highlight": false,
-            "before": 12,
-            "after": 12,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_1",
-            "label": "oxygen",
-            "type": "box",
-            "size": [
-              1.0,
-              1.0,
-              1.0
-            ],
-            "position": [
-              1.8,
-              0.5,
-              0
-            ],
-            "color": "#1D9E75",
-            "highlight": true,
-            "before": 100,
-            "after": 0,
-            "sign": "down"
-          },
-          {
-            "id": "axis_2",
-            "label": "bulkheads",
-            "type": "box",
-            "size": [
-              1.0,
-              1.0,
-              1.0
-            ],
-            "position": [
-              3.6,
-              0.5,
-              0
-            ],
-            "color": "#D85A30",
-            "highlight": false,
-            "before": 0,
-            "after": 0,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_3",
-            "label": "depth",
-            "type": "box",
-            "size": [
-              1.0,
-              1.42,
-              1.0
-            ],
-            "position": [
-              5.4,
-              0.71,
-              0
-            ],
-            "color": "#BA7517",
-            "highlight": false,
-            "before": 7,
-            "after": 7,
-            "sign": "flat"
-          }
-        ],
-        "ground": {
-          "id": "ground",
-          "type": "plane",
-          "size": [
-            11.2,
-            5.4
-          ],
-          "color": "#1a1a22"
-        },
         "hud": {
           "instance_id": "DOME07",
           "tick": 6,
@@ -1013,7 +2358,6 @@
             "depth": 7
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -1045,129 +2389,354 @@
         }
       },
       "scene": {
-        "mode": "webgl_mesh",
+        "kind": "dome_scene",
+        "title": "穹顶七层 · 海下观测站剖面",
+        "objects": [
+          {
+            "id": "dome_shell",
+            "type": "sphere",
+            "size": [
+              10.5,
+              7,
+              10.5
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "color": "#2a4a6a",
+            "wireframe": true,
+            "opacity": 0.35
+          },
+          {
+            "id": "deck_0",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_0",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -6.3,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_1",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -4.8,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_1",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -4.1,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_2",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -2.5999999999999996,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_2",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              -1.8999999999999997,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_3",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              -0.39999999999999947,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_3",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              0.3000000000000005,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_4",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              1.8000000000000007,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_4",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              2.500000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_5",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              4.0,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_5",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              4.7,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "deck_6",
+            "type": "cylinder",
+            "size": [
+              4.2,
+              0.18,
+              4.2
+            ],
+            "position": [
+              0,
+              6.200000000000001,
+              0
+            ],
+            "color": "#3a4a5a",
+            "opacity": 0.9
+          },
+          {
+            "id": "door_6",
+            "type": "box",
+            "size": [
+              1.4,
+              1.0,
+              0.25
+            ],
+            "position": [
+              0,
+              6.900000000000001,
+              2.0
+            ],
+            "color": "#5DCAA5",
+            "highlight": false,
+            "label": "OPEN"
+          },
+          {
+            "id": "shaft",
+            "type": "cylinder",
+            "size": [
+              0.8,
+              14,
+              0.8
+            ],
+            "position": [
+              3.2,
+              0,
+              0
+            ],
+            "color": "#7F77DD",
+            "wireframe": true,
+            "opacity": 0.5
+          },
+          {
+            "id": "water",
+            "type": "plane",
+            "size": [
+              21,
+              21
+            ],
+            "position": [
+              0,
+              -7.0,
+              0
+            ],
+            "color": "#378ADD",
+            "opacity": 0.35,
+            "rotate_flat": true
+          },
+          {
+            "id": "airlock",
+            "type": "cylinder",
+            "size": [
+              1.2,
+              0.3,
+              1.2
+            ],
+            "position": [
+              0,
+              7,
+              0
+            ],
+            "color": "#FAC775",
+            "highlight": true,
+            "label": "AIRLOCK"
+          },
+          {
+            "id": "progress",
+            "type": "box",
+            "size": [
+              0.4,
+              20.0,
+              0.4
+            ],
+            "position": [
+              -4.2,
+              -7,
+              0
+            ],
+            "color": "#9FE1CB",
+            "label": "ESCAPE"
+          }
+        ],
         "camera": {
-          "type": "perspective",
-          "fov": 45,
           "position": [
-            9.48,
-            5.5,
-            8
+            14,
+            7,
+            18
           ],
           "look_at": [
-            3.24,
-            1.5,
+            0,
+            0,
             0
-          ]
+          ],
+          "fov": 45
         },
         "lights": [
           {
             "type": "ambient",
-            "color": "#404050",
-            "intensity": 0.6
+            "color": "#304050",
+            "intensity": 0.8
           },
           {
             "type": "directional",
-            "color": "#ffffff",
-            "intensity": 1.1,
+            "color": "#bcd8ff",
+            "intensity": 1.2,
             "position": [
-              5,
-              10,
-              7
+              8,
+              14,
+              10
             ]
           }
         ],
-        "meshes": [
-          {
-            "id": "axis_0",
-            "label": "escape",
-            "type": "box",
-            "size": [
-              1.0,
-              5.8,
-              1.0
-            ],
-            "position": [
-              0.0,
-              2.9,
-              0
-            ],
-            "color": "#7F77DD",
-            "highlight": true,
-            "before": 12,
-            "after": 80,
-            "sign": "up"
-          },
-          {
-            "id": "axis_1",
-            "label": "oxygen",
-            "type": "box",
-            "size": [
-              1.0,
-              7.0,
-              1.0
-            ],
-            "position": [
-              1.8,
-              3.5,
-              0
-            ],
-            "color": "#1D9E75",
-            "highlight": false,
-            "before": 100,
-            "after": 100,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_2",
-            "label": "bulkheads",
-            "type": "box",
-            "size": [
-              1.0,
-              1.0,
-              1.0
-            ],
-            "position": [
-              3.6,
-              0.5,
-              0
-            ],
-            "color": "#D85A30",
-            "highlight": false,
-            "before": 0,
-            "after": 0,
-            "sign": "flat"
-          },
-          {
-            "id": "axis_3",
-            "label": "depth",
-            "type": "box",
-            "size": [
-              1.0,
-              1.42,
-              1.0
-            ],
-            "position": [
-              5.4,
-              0.71,
-              0
-            ],
-            "color": "#BA7517",
-            "highlight": false,
-            "before": 7,
-            "after": 7,
-            "sign": "flat"
-          }
-        ],
-        "ground": {
-          "id": "ground",
-          "type": "plane",
-          "size": [
-            11.2,
-            5.4
-          ],
-          "color": "#1a1a22"
-        },
         "hud": {
           "instance_id": "DOME07",
           "tick": 7,
@@ -1182,7 +2751,6 @@
             "depth": 7
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     }

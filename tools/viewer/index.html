@@ -2,44 +2,50 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>主神框架 · 真 3D 呈现查看器 (D26)</title>
+<title>主神框架 · 剧情 3D 查看器 (D26)</title>
 <style>
-  body { margin:0; background:#101014; color:#e8e8ee; font-family:system-ui,"Microsoft YaHei",sans-serif; }
+  body { margin:0; background:#0e0e13; color:#e8e8ee; font-family:system-ui,"Microsoft YaHei",sans-serif; }
   header { padding:14px 20px; border-bottom:1px solid #2a2a34; }
   h1 { margin:0 0 4px; font-size:16px; font-weight:500; }
   .meta { font-size:12px; color:#9a9aa8; }
-  main { display:flex; height:calc(100vh - 64px); }
-  #stage { flex:1; min-width:0; }
+  main { display:flex; height:calc(100vh - 108px); position:relative; }
+  #stage { flex:1; min-width:0; position:relative; overflow:hidden; }
+  #title { position:absolute; top:14px; left:18px; font-size:15px; font-weight:500; color:#FAC775; pointer-events:none; z-index:2; }
+  #labels { position:absolute; inset:0; pointer-events:none; z-index:2; }
   aside { width:300px; padding:14px; border-left:1px solid #2a2a34; overflow:auto; font-size:13px; }
   .hud-row { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #22222c; }
   .hud-row span:last-child { font-variant-numeric:tabular-nums; }
-  .controls { display:flex; gap:8px; align-items:center; padding:10px 20px; border-bottom:1px solid #2a2a34; }
+  .controls { display:flex; gap:8px; align-items:center; padding:10px 20px; border-bottom:1px solid #2a2a34; flex-wrap:wrap; }
   button { background:#2d2d3a; color:#e8e8ee; border:1px solid #414152; padding:5px 12px; border-radius:6px; cursor:pointer; }
   button:hover { background:#3a3a4a; }
   select { background:#2d2d3a; color:#e8e8ee; border:1px solid #414152; padding:5px; border-radius:6px; }
   .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; background:#085041; color:#9FE1CB; }
   .event-note { margin-top:10px; padding:10px; background:#1c1c26; border-left:3px solid #7F77DD; line-height:1.5; }
-  .flat { background:#f4f2ec; }
-  canvas { display:block; }
+  .err { color:#F09595; padding:20px; }
+  .tag { position:absolute; font-size:10px; color:#cfcfdd; background:#1a1a24cc; padding:2px 6px; border-radius:4px; transform:translate(-50%,-50%); white-space:nowrap; }
 </style>
 </head>
 <body>
 <header>
-  <h1>主神框架 · 真 3D 呈现查看器 <span class="badge">D26</span></h1>
-  <div class="meta">three.js WebGL · 程序化 mesh + 透视相机 + 光照 · 只读帧，不触碰账本 · affects_settlement=false</div>
+  <h1>主神框架 · 剧情 3D 查看器 <span class="badge">D26</span></h1>
+  <div class="meta">three.js WebGL · 按副本剧情构建场景（穹顶剖面 / 档案室） · 只读帧 · affects_settlement=false</div>
 </header>
 <div class="controls">
   <button id="prev">◀ 上一 tick</button>
   <select id="instance"></select>
   <button id="next">下一 tick ▶</button>
+  <button id="play">▶ 自动播放</button>
   <span id="tick-label" class="meta"></span>
 </div>
 <main>
-  <div id="stage"></div>
+  <div id="stage">
+    <div id="title"></div>
+    <div id="labels"></div>
+  </div>
   <aside>
     <div id="hud"></div>
     <div class="event-note" id="event"></div>
-    <div class="meta" style="margin-top:16px">提示：数据来自 <code>evidence/p5/frames/&lt;run_id&gt;/</code>。轴名来自副本声明，渲染层不写死任何轴。</div>
+    <div class="meta" style="margin-top:16px">场景帧来自 <code>evidence/p5/frames/&lt;run_id&gt;/</code>。轴名来自副本声明，渲染剧本决定视觉语义。</div>
   </aside>
 </main>
 
@@ -50,44 +56,44 @@
 import * as THREE from 'three';
 
 const stage = document.getElementById('stage');
+const titleEl = document.getElementById('title');
+const labels = document.getElementById('labels');
 const sel = document.getElementById('instance');
 const tickLabel = document.getElementById('tick-label');
 const hud = document.getElementById('hud');
 const eventBox = document.getElementById('event');
 
-let data = {}, currentInstance = '', currentTick = 0;
-let renderer, scene, camera, meshGroup, ctx2d, canvas2d;
-
-function ensure2d() {
-  if (canvas2d) return ctx2d;
-  canvas2d = document.createElement('canvas');
-  stage.appendChild(canvas2d);
-  ctx2d = canvas2d.getContext('2d');
-  return ctx2d;
-}
+let data = {}, currentInstance = '', currentTick = 0, timer = null;
+let renderer, scene, camera, objGroup;
 
 function loadData(runId) {
   const base = `../../evidence/p5/frames/${runId}/`;
-  Promise.all(['NIGHTWATCH07','DOME07'].map(id =>
-    fetch(base + id + '/frames.json').then(r => r.json()).catch(() => null)
-  )).then(results => {
-    results.forEach((d, i) => { if (d) data[['NIGHTWATCH07','DOME07'][i]] = d; });
-    sel.innerHTML = Object.keys(data).map(id => `<option value="${id}">${id}</option>`).join('');
-    if (sel.value) showInstance(sel.value);
-  });
+  const ids = ['NIGHTWATCH07','DOME07'];
+  Promise.all(ids.map(id => fetch(base + id + '/frames.json').then(r => r.ok ? r.json() : null).catch(() => null)))
+    .then(results => {
+      results.forEach((d, i) => { if (d) data[ids[i]] = d; });
+      const keys = Object.keys(data);
+      if (!keys.length) {
+        stage.innerHTML = '<div class="err">未找到帧数据。请先运行：<br>python tools/play.py --frames --run-id ' + runId + '</div>';
+        return;
+      }
+      sel.innerHTML = keys.map(id => `<option value="${id}">${id}</option>`).join('');
+      const wanted = new URLSearchParams(location.search).get('instance');
+      const chosen = (wanted && keys.includes(wanted)) ? wanted : (sel.value || keys[0]);
+      sel.value = chosen;
+      showInstance(chosen);
+    });
 }
 
 function initThree() {
   renderer = new THREE.WebGLRenderer({ antialias:true });
   renderer.setPixelRatio(window.devicePixelRatio);
-  stage.appendChild(renderer.domElement);
+  stage.insertBefore(renderer.domElement, stage.firstChild);
   scene = new THREE.Scene();
-  scene.background = new THREE.Color('#101014');
-  camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
-  meshGroup = new THREE.Group();
-  scene.add(meshGroup);
-  const amb = new THREE.AmbientLight(0x404050, 0.9); scene.add(amb);
-  const dir = new THREE.DirectionalLight(0xffffff, 1.2); dir.position.set(5,10,7); scene.add(dir);
+  scene.background = new THREE.Color('#0e0e13');
+  camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  objGroup = new THREE.Group();
+  scene.add(objGroup);
   window.addEventListener('resize', resize);
   animate();
 }
@@ -96,66 +102,103 @@ function resize() {
   const w = stage.clientWidth, h = stage.clientHeight;
   renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix();
 }
-function animate() { requestAnimationFrame(animate); if (renderer && camera) renderer.render(scene, camera); }
-
-function showInstance(id) {
-  currentInstance = id; currentTick = 0; showFrame();
+function animate() {
+  requestAnimationFrame(animate);
+  if (renderer && camera && objGroup) renderer.render(scene, camera);
 }
+
+function showInstance(id) { currentInstance = id; currentTick = 0; showFrame(); }
+
 function showFrame() {
   const d = data[currentInstance];
   if (!d || !d.frames.length) return;
   const compiled = d.frames[currentTick];
   const s = compiled.scene;
-  tickLabel.textContent = `tick ${currentTick+1} / ${d.frames.length} · ${s.mode}`;
-  if (s.mode === 'webgl_mesh') drawWebGL(s);
-  else drawFlat(s);
-  hud.innerHTML = Object.entries(s.hud.axes).map(([k,v]) =>
+  tickLabel.textContent = `tick ${currentTick+1} / ${d.frames.length} · ${s.kind || s.mode}`;
+  titleEl.textContent = s.title || s.kind || '';
+  drawScene(s);
+  hud.innerHTML = Object.entries(s.hud.axes || {}).map(([k,v]) =>
     `<div class="hud-row"><span>${k}</span><span>${v}</span></div>`).join('');
   eventBox.textContent = `${s.hud.event_kind || ''} · ${s.hud.event_label || ''} · ${s.hud.axis} ${s.hud.delta>0?'+':''}${s.hud.delta}`;
 }
-function drawWebGL(s) {
-  stage.style.background = '';
+
+function makeLabel(text, x, y, z, color) {
+  const v = new THREE.Vector3(x,y,z).project(camera);
+  if (v.z > 1) return;
+  const px = (v.x*0.5+0.5)*stage.clientWidth;
+  const py = (-v.y*0.5+0.5)*stage.clientHeight;
+  const el = document.createElement('div');
+  el.className = 'tag';
+  el.textContent = text;
+  el.style.left = px+'px';
+  el.style.top = py+'px';
+  if (color) el.style.borderLeft = '2px solid '+color;
+  labels.appendChild(el);
+}
+
+function drawScene(s) {
   if (!renderer) initThree();
-  if (renderer.domElement) renderer.domElement.style.display='block';
-  if (canvas2d) canvas2d.style.display='none';
-  while (meshGroup.children.length) meshGroup.remove(meshGroup.children[0]);
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(s.ground.size[0], s.ground.size[1]),
-    new THREE.MeshStandardMaterial({ color: s.ground.color, roughness:0.9 }));
-  ground.rotation.x = -Math.PI/2; ground.position.y = -0.01; meshGroup.add(ground);
-  s.meshes.forEach(m => {
-    const geo = new THREE.BoxGeometry(m.size[0], m.size[1], m.size[2]);
-    const mat = new THREE.MeshStandardMaterial({
-      color: m.highlight ? '#FAC775' : m.color,
-      roughness:0.5, metalness:0.1,
-      emissive: m.highlight ? '#854F0B' : '#000000', emissiveIntensity:0.4 });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(...m.position);
-    meshGroup.add(mesh);
-    const label = document.createElement('div');
-  });
-  camera.position.set(...s.camera.position);
-  camera.lookAt(...s.camera.look_at);
+  while (objGroup.children.length) {
+    const c = objGroup.children[0];
+    objGroup.remove(c);
+    if (c.geometry) c.geometry.dispose();
+    if (c.material) c.material.dispose();
+  }
+  scene.children.filter(x => x.isLight).forEach(l => scene.remove(l));
+  labels.innerHTML = '';
+
+  scene.background = new THREE.Color(s.kind === 'archive_scene' ? '#161218' : '#0e0e13');
+  const cam = s.camera || {position:[14,7,18], look_at:[0,0,0], fov:45};
+  camera.fov = cam.fov || 45;
+  camera.position.set(...cam.position);
+  camera.lookAt(...cam.look_at);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
   resize();
-}
-function drawFlat(s) {
-  if (renderer && renderer.domElement) renderer.domElement.style.display='none';
-  const c = ensure2d();
-  canvas2d.style.display='block';
-  const w = stage.clientWidth, h = stage.clientHeight;
-  canvas2d.width=w; canvas2d.height=h;
-  ctx2d.fillStyle=s.style.background; ctx2d.fillRect(0,0,w,h);
-  ctx2d.fillStyle=s.style.ink; ctx2d.font='16px system-ui';
-  ctx2d.fillText(`${s.pipeline} · tick ${s.hud.tick} · ${s.hud.event_label||''}`, 24, 36);
-  s.rects.forEach(r => {
-    ctx2d.fillStyle=r.highlight ? s.style.accent : r.color;
-    const x=Math.min(r.x, w-120), y=Math.max(60, h-r.h-40);
-    ctx2d.fillRect(x,y,r.w,r.h);
-    ctx2d.fillStyle=s.style.ink; ctx2d.font='12px system-ui';
-    ctx2d.fillText(`${r.label}`, x+4, y-6);
-    ctx2d.fillText(`${r.after}`, x+16, y+r.h/2);
+
+  (s.lights || []).forEach(l => {
+    let light;
+    if (l.type === 'ambient') light = new THREE.AmbientLight(l.color, l.intensity);
+    else if (l.type === 'point') light = new THREE.PointLight(l.color, l.intensity, 80);
+    else light = new THREE.DirectionalLight(l.color, l.intensity);
+    if (l.position) light.position.set(...l.position);
+    scene.add(light);
   });
+
+  (s.objects || []).forEach(o => {
+    const sz = o.size || [1,1,1];
+    let geo;
+    if (o.type === 'box') geo = new THREE.BoxGeometry(sz[0],sz[1],sz[2]);
+    else if (o.type === 'sphere') geo = new THREE.SphereGeometry(sz[0]/2, 20, 12);
+    else if (o.type === 'cylinder') geo = new THREE.CylinderGeometry(sz[0]/2, sz[0]/2, sz[1], 20);
+    else if (o.type === 'plane') geo = new THREE.PlaneGeometry(sz[0],sz[1]);
+    else if (o.type === 'line') {
+      const g = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(...o.from), new THREE.Vector3(...o.to)]);
+      objGroup.add(new THREE.Line(g, new THREE.LineBasicMaterial({color:o.color||'#993C1D'})));
+      if (o.label) makeLabel(o.label, ...o.to, o.color);
+      return;
+    }
+    else return;
+    const mat = new THREE.MeshStandardMaterial({
+      color: o.highlight ? '#FAC775' : (o.color || '#888780'),
+      wireframe: !!o.wireframe,
+      transparent: o.opacity !== undefined && o.opacity < 1,
+      opacity: o.opacity !== undefined ? o.opacity : 1,
+      roughness: 0.6, metalness: 0.1,
+      emissive: o.highlight ? '#854F0B' : '#000000', emissiveIntensity: 0.4,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(...(o.position || [0,0,0]));
+    if (o.rotate_flat) mesh.rotation.x = -Math.PI/2;
+    if (o.rotation_z) mesh.rotation.z = o.rotation_z;
+    objGroup.add(mesh);
+    if (o.label) makeLabel(o.label, ...(o.position||[0,0,0]), o.highlight ? '#FAC775' : null);
+  });
+
 }
+
 sel.addEventListener('change', e => showInstance(e.target.value));
 document.getElementById('prev').addEventListener('click', () => {
   const d=data[currentInstance]; if(!d)return;
@@ -164,6 +207,11 @@ document.getElementById('prev').addEventListener('click', () => {
 document.getElementById('next').addEventListener('click', () => {
   const d=data[currentInstance]; if(!d)return;
   currentTick=(currentTick+1)%d.frames.length; showFrame();
+});
+document.getElementById('play').addEventListener('click', e => {
+  if (timer) { clearInterval(timer); timer=null; e.target.textContent='▶ 自动播放'; }
+  else { timer=setInterval(()=>{ const d=data[currentInstance]; if(!d)return;
+    currentTick=(currentTick+1)%d.frames.length; showFrame(); }, 1200); e.target.textContent='⏸ 暂停'; }
 });
 const params = new URLSearchParams(location.search);
 loadData(params.get('run') || 'DEMO-001');

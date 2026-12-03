@@ -32,14 +32,14 @@
     "graffiti": {
       "id": "graffiti",
       "pipeline": "stylized_graffiti",
-      "renderer_id": "canvas_2d",
-      "view": "canvas_board",
+      "renderer_id": "threejs_webgl",
+      "view": "webgl_mesh",
       "presentation": {
         "projection": "orthographic",
         "lighting": "toon",
-        "asset_hint": "vector_note"
+        "asset_hint": "procedural_scene"
       },
-      "description": "涂鸦线索墙矢量呈现（D26）"
+      "description": "风格化 3D 剧情场景（three.js；D26 场景化）"
     }
   }
 }

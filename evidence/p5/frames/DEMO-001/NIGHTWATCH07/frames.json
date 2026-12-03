@@ -1,7 +1,7 @@
 {
   "instance_id": "NIGHTWATCH07",
   "profile": "graffiti",
-  "renderer_id": "canvas_2d",
+  "renderer_id": "threejs_webgl",
   "frames": [
     {
       "frame": {
@@ -9,8 +9,8 @@
         "instance_type": "rule_horror_deduction",
         "tick": 1,
         "profile": "graffiti",
-        "renderer_id": "canvas_2d",
-        "view": "canvas_board",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
         "axis": "closure",
         "delta": 15,
         "axes_before": {
@@ -31,66 +31,215 @@
         }
       },
       "scene": {
-        "mode": "canvas_2d",
-        "pipeline": "graffiti",
-        "style": {
-          "background": "#fbf4e8",
-          "ink": "#4A1B0C",
-          "accent": "#D85A30"
-        },
-        "rects": [
+        "kind": "archive_scene",
+        "title": "第七夜值守名单 · 档案局夜班室",
+        "objects": [
           {
-            "id": "axis_0",
-            "label": "closure",
-            "x": 40,
-            "y": 176.0,
-            "w": 90,
-            "h": 124.0,
-            "color": "#7F77DD",
+            "id": "desk",
+            "type": "box",
+            "size": [
+              9,
+              0.3,
+              4
+            ],
+            "position": [
+              0,
+              -0.9,
+              0
+            ],
+            "color": "#6b4f35"
+          },
+          {
+            "id": "board",
+            "type": "box",
+            "size": [
+              7,
+              4,
+              0.2
+            ],
+            "position": [
+              0,
+              1.2,
+              -1.6
+            ],
+            "color": "#d9d2c4"
+          },
+          {
+            "id": "note_read_list",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
             "highlight": true,
-            "before": 20,
-            "after": 35
+            "label": "read_list",
+            "text": "宣读第七夜值守名单，确认前三行"
           },
           {
-            "id": "axis_1",
-            "label": "clue",
-            "x": 170,
-            "y": 252.8,
-            "w": 90,
-            "h": 47.199999999999996,
-            "color": "#1D9E75",
+            "id": "note_collect_clue",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 3,
-            "after": 3
+            "label": "collect_clue",
+            "text": null
           },
           {
-            "id": "axis_2",
-            "label": "testimony",
-            "x": 300,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#D85A30",
+            "id": "note_cross_examine",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 0,
-            "after": 0
+            "label": "cross_examine",
+            "text": null
           },
           {
-            "id": "axis_3",
-            "label": "breach",
-            "x": 430,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#BA7517",
+            "id": "note_false_call",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#E24B4A",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 0,
-            "after": 0
+            "label": "false_call",
+            "text": null
+          },
+          {
+            "id": "note_isolate",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              0.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
+            "highlight": false,
+            "label": "isolate",
+            "text": null
+          },
+          {
+            "id": "note_name_replacer",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              -1.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
+            "highlight": false,
+            "label": "name_replacer",
+            "text": null
+          },
+          {
+            "id": "clock",
+            "type": "cylinder",
+            "size": [
+              0.9,
+              0.12,
+              0.9
+            ],
+            "position": [
+              -3.6,
+              2.8,
+              -1.4
+            ],
+            "color": "#444441",
+            "rotation_z": 0.5,
+            "label": "CLOCK"
+          },
+          {
+            "id": "closure_bar",
+            "type": "box",
+            "size": [
+              2.5,
+              0.25,
+              0.5
+            ],
+            "position": [
+              -4.2,
+              -0.6,
+              1.2
+            ],
+            "color": "#9FE1CB",
+            "label": "CLOSURE"
+          }
+        ],
+        "camera": {
+          "position": [
+            0,
+            3.5,
+            11
+          ],
+          "look_at": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 42
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a3030",
+            "intensity": 0.9
+          },
+          {
+            "type": "point",
+            "color": "#FAC775",
+            "intensity": 1.1,
+            "position": [
+              0,
+              4,
+              2
+            ]
           }
         ],
         "hud": {
           "instance_id": "NIGHTWATCH07",
           "tick": 1,
+          "event_kind": "read_list",
           "event_label": "宣读第七夜值守名单，确认前三行",
           "axis": "closure",
           "delta": 15,
@@ -101,7 +250,6 @@
             "breach": 0
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -111,8 +259,8 @@
         "instance_type": "rule_horror_deduction",
         "tick": 2,
         "profile": "graffiti",
-        "renderer_id": "canvas_2d",
-        "view": "canvas_board",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
         "axis": "clue",
         "delta": 2,
         "axes_before": {
@@ -133,66 +281,215 @@
         }
       },
       "scene": {
-        "mode": "canvas_2d",
-        "pipeline": "graffiti",
-        "style": {
-          "background": "#fbf4e8",
-          "ink": "#4A1B0C",
-          "accent": "#D85A30"
-        },
-        "rects": [
+        "kind": "archive_scene",
+        "title": "第七夜值守名单 · 档案局夜班室",
+        "objects": [
           {
-            "id": "axis_0",
-            "label": "closure",
-            "x": 40,
-            "y": 212.0,
-            "w": 90,
-            "h": 88.0,
-            "color": "#7F77DD",
-            "highlight": false,
-            "before": 20,
-            "after": 20
+            "id": "desk",
+            "type": "box",
+            "size": [
+              9,
+              0.3,
+              4
+            ],
+            "position": [
+              0,
+              -0.9,
+              0
+            ],
+            "color": "#6b4f35"
           },
           {
-            "id": "axis_1",
-            "label": "clue",
-            "x": 170,
-            "y": 248.0,
-            "w": 90,
-            "h": 52.0,
-            "color": "#1D9E75",
+            "id": "board",
+            "type": "box",
+            "size": [
+              7,
+              4,
+              0.2
+            ],
+            "position": [
+              0,
+              1.2,
+              -1.6
+            ],
+            "color": "#d9d2c4"
+          },
+          {
+            "id": "note_read_list",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "read_list",
+            "text": null
+          },
+          {
+            "id": "note_collect_clue",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
             "highlight": true,
-            "before": 3,
-            "after": 5
+            "label": "collect_clue",
+            "text": "档案柜夹层找到一张旧值班表，第三行不是同一个名字"
           },
           {
-            "id": "axis_2",
-            "label": "testimony",
-            "x": 300,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#D85A30",
+            "id": "note_cross_examine",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 0,
-            "after": 0
+            "label": "cross_examine",
+            "text": null
           },
           {
-            "id": "axis_3",
-            "label": "breach",
-            "x": 430,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#BA7517",
+            "id": "note_false_call",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#E24B4A",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 0,
-            "after": 0
+            "label": "false_call",
+            "text": null
+          },
+          {
+            "id": "note_isolate",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              0.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
+            "highlight": false,
+            "label": "isolate",
+            "text": null
+          },
+          {
+            "id": "note_name_replacer",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              -1.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
+            "highlight": false,
+            "label": "name_replacer",
+            "text": null
+          },
+          {
+            "id": "clock",
+            "type": "cylinder",
+            "size": [
+              0.9,
+              0.12,
+              0.9
+            ],
+            "position": [
+              -3.6,
+              2.8,
+              -1.4
+            ],
+            "color": "#444441",
+            "rotation_z": 1.0,
+            "label": "CLOCK"
+          },
+          {
+            "id": "closure_bar",
+            "type": "box",
+            "size": [
+              1.4285714285714286,
+              0.25,
+              0.5
+            ],
+            "position": [
+              -4.2,
+              -0.6,
+              1.2
+            ],
+            "color": "#9FE1CB",
+            "label": "CLOSURE"
+          }
+        ],
+        "camera": {
+          "position": [
+            0,
+            3.5,
+            11
+          ],
+          "look_at": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 42
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a3030",
+            "intensity": 0.9
+          },
+          {
+            "type": "point",
+            "color": "#FAC775",
+            "intensity": 1.1,
+            "position": [
+              0,
+              4,
+              2
+            ]
           }
         ],
         "hud": {
           "instance_id": "NIGHTWATCH07",
           "tick": 2,
+          "event_kind": "collect_clue",
           "event_label": "档案柜夹层找到一张旧值班表，第三行不是同一个名字",
           "axis": "clue",
           "delta": 2,
@@ -203,7 +500,6 @@
             "breach": 0
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -213,8 +509,8 @@
         "instance_type": "rule_horror_deduction",
         "tick": 3,
         "profile": "graffiti",
-        "renderer_id": "canvas_2d",
-        "view": "canvas_board",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
         "axis": "closure",
         "delta": 35,
         "axes_before": {
@@ -235,66 +531,231 @@
         }
       },
       "scene": {
-        "mode": "canvas_2d",
-        "pipeline": "graffiti",
-        "style": {
-          "background": "#fbf4e8",
-          "ink": "#4A1B0C",
-          "accent": "#D85A30"
-        },
-        "rects": [
+        "kind": "archive_scene",
+        "title": "第七夜值守名单 · 档案局夜班室",
+        "objects": [
           {
-            "id": "axis_0",
-            "label": "closure",
-            "x": 40,
-            "y": 128.0,
-            "w": 90,
-            "h": 172.0,
-            "color": "#7F77DD",
+            "id": "desk",
+            "type": "box",
+            "size": [
+              9,
+              0.3,
+              4
+            ],
+            "position": [
+              0,
+              -0.9,
+              0
+            ],
+            "color": "#6b4f35"
+          },
+          {
+            "id": "board",
+            "type": "box",
+            "size": [
+              7,
+              4,
+              0.2
+            ],
+            "position": [
+              0,
+              1.2,
+              -1.6
+            ],
+            "color": "#d9d2c4"
+          },
+          {
+            "id": "note_read_list",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "read_list",
+            "text": null
+          },
+          {
+            "id": "note_collect_clue",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "collect_clue",
+            "text": null
+          },
+          {
+            "id": "note_cross_examine",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
             "highlight": true,
-            "before": 20,
-            "after": 55
+            "label": "cross_examine",
+            "text": "交叉比对两名职员证词，锁定矛盾"
           },
           {
-            "id": "axis_1",
-            "label": "clue",
-            "x": 170,
-            "y": 252.8,
-            "w": 90,
-            "h": 47.199999999999996,
-            "color": "#1D9E75",
+            "id": "note_false_call",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#E24B4A",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 3,
-            "after": 3
+            "label": "false_call",
+            "text": null
           },
           {
-            "id": "axis_2",
-            "label": "testimony",
-            "x": 300,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#D85A30",
+            "id": "note_isolate",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              0.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 0,
-            "after": 0
+            "label": "isolate",
+            "text": null
           },
           {
-            "id": "axis_3",
-            "label": "breach",
-            "x": 430,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#BA7517",
+            "id": "note_name_replacer",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              -1.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 0,
-            "after": 0
+            "label": "name_replacer",
+            "text": null
+          },
+          {
+            "id": "testimony_link",
+            "type": "line",
+            "from": [
+              -2.4,
+              1.6,
+              -1.3
+            ],
+            "to": [
+              0.8,
+              1.6,
+              -1.3
+            ],
+            "color": "#993C1D",
+            "label": "CONTRADICTION"
+          },
+          {
+            "id": "clock",
+            "type": "cylinder",
+            "size": [
+              0.9,
+              0.12,
+              0.9
+            ],
+            "position": [
+              -3.6,
+              2.8,
+              -1.4
+            ],
+            "color": "#444441",
+            "rotation_z": 1.5,
+            "label": "CLOCK"
+          },
+          {
+            "id": "closure_bar",
+            "type": "box",
+            "size": [
+              3.9285714285714284,
+              0.25,
+              0.5
+            ],
+            "position": [
+              -4.2,
+              -0.6,
+              1.2
+            ],
+            "color": "#9FE1CB",
+            "label": "CLOSURE"
+          }
+        ],
+        "camera": {
+          "position": [
+            0,
+            3.5,
+            11
+          ],
+          "look_at": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 42
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a3030",
+            "intensity": 0.9
+          },
+          {
+            "type": "point",
+            "color": "#FAC775",
+            "intensity": 1.1,
+            "position": [
+              0,
+              4,
+              2
+            ]
           }
         ],
         "hud": {
           "instance_id": "NIGHTWATCH07",
           "tick": 3,
+          "event_kind": "cross_examine",
           "event_label": "交叉比对两名职员证词，锁定矛盾",
           "axis": "closure",
           "delta": 35,
@@ -305,7 +766,6 @@
             "breach": 0
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -315,8 +775,8 @@
         "instance_type": "rule_horror_deduction",
         "tick": 4,
         "profile": "graffiti",
-        "renderer_id": "canvas_2d",
-        "view": "canvas_board",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
         "axis": "breach",
         "delta": 1,
         "axes_before": {
@@ -337,66 +797,232 @@
         }
       },
       "scene": {
-        "mode": "canvas_2d",
-        "pipeline": "graffiti",
-        "style": {
-          "background": "#fbf4e8",
-          "ink": "#4A1B0C",
-          "accent": "#D85A30"
-        },
-        "rects": [
+        "kind": "archive_scene",
+        "title": "第七夜值守名单 · 档案局夜班室",
+        "objects": [
           {
-            "id": "axis_0",
-            "label": "closure",
-            "x": 40,
-            "y": 212.0,
-            "w": 90,
-            "h": 88.0,
-            "color": "#7F77DD",
-            "highlight": false,
-            "before": 20,
-            "after": 20
+            "id": "desk",
+            "type": "box",
+            "size": [
+              9,
+              0.3,
+              4
+            ],
+            "position": [
+              0,
+              -0.9,
+              0
+            ],
+            "color": "#6b4f35"
           },
           {
-            "id": "axis_1",
-            "label": "clue",
-            "x": 170,
-            "y": 252.8,
-            "w": 90,
-            "h": 47.199999999999996,
-            "color": "#1D9E75",
-            "highlight": false,
-            "before": 3,
-            "after": 3
+            "id": "board",
+            "type": "box",
+            "size": [
+              7,
+              4,
+              0.2
+            ],
+            "position": [
+              0,
+              1.2,
+              -1.6
+            ],
+            "color": "#d9d2c4"
           },
           {
-            "id": "axis_2",
-            "label": "testimony",
-            "x": 300,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#D85A30",
+            "id": "note_read_list",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
             "highlight": false,
-            "before": 0,
-            "after": 0
+            "label": "read_list",
+            "text": null
           },
           {
-            "id": "axis_3",
-            "label": "breach",
-            "x": 430,
-            "y": 257.6,
-            "w": 90,
-            "h": 42.400000000000006,
-            "color": "#BA7517",
+            "id": "note_collect_clue",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "collect_clue",
+            "text": null
+          },
+          {
+            "id": "note_cross_examine",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "cross_examine",
+            "text": null
+          },
+          {
+            "id": "note_false_call",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#E24B4A",
+            "opacity": 0.95,
             "highlight": true,
-            "before": 0,
-            "after": 1
+            "label": "false_call",
+            "text": "门外有人喊名单外的名字（违规支线）"
+          },
+          {
+            "id": "note_isolate",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              0.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
+            "highlight": false,
+            "label": "isolate",
+            "text": null
+          },
+          {
+            "id": "note_name_replacer",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              -1.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
+            "highlight": false,
+            "label": "name_replacer",
+            "text": null
+          },
+          {
+            "id": "clock",
+            "type": "cylinder",
+            "size": [
+              0.9,
+              0.12,
+              0.9
+            ],
+            "position": [
+              -3.6,
+              2.8,
+              -1.4
+            ],
+            "color": "#444441",
+            "rotation_z": 2.0,
+            "label": "CLOCK"
+          },
+          {
+            "id": "breach_stamp",
+            "type": "box",
+            "size": [
+              1.2,
+              0.5,
+              0.1
+            ],
+            "position": [
+              2.4,
+              -0.4,
+              -1.3
+            ],
+            "color": "#E24B4A",
+            "highlight": true,
+            "label": "BREACH"
+          },
+          {
+            "id": "closure_bar",
+            "type": "box",
+            "size": [
+              1.4285714285714286,
+              0.25,
+              0.5
+            ],
+            "position": [
+              -4.2,
+              -0.6,
+              1.2
+            ],
+            "color": "#9FE1CB",
+            "label": "CLOSURE"
+          }
+        ],
+        "camera": {
+          "position": [
+            0,
+            3.5,
+            11
+          ],
+          "look_at": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 42
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a3030",
+            "intensity": 0.9
+          },
+          {
+            "type": "point",
+            "color": "#FAC775",
+            "intensity": 1.1,
+            "position": [
+              0,
+              4,
+              2
+            ]
           }
         ],
         "hud": {
           "instance_id": "NIGHTWATCH07",
           "tick": 4,
+          "event_kind": "false_call",
           "event_label": "门外有人喊名单外的名字（违规支线）",
           "axis": "breach",
           "delta": 1,
@@ -407,7 +1033,6 @@
             "breach": 1
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -417,8 +1042,8 @@
         "instance_type": "rule_horror_deduction",
         "tick": 5,
         "profile": "graffiti",
-        "renderer_id": "canvas_2d",
-        "view": "canvas_board",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
         "axis": "closure",
         "delta": 60,
         "axes_before": {
@@ -439,66 +1064,231 @@
         }
       },
       "scene": {
-        "mode": "canvas_2d",
-        "pipeline": "graffiti",
-        "style": {
-          "background": "#fbf4e8",
-          "ink": "#4A1B0C",
-          "accent": "#D85A30"
-        },
-        "rects": [
+        "kind": "archive_scene",
+        "title": "第七夜值守名单 · 档案局夜班室",
+        "objects": [
           {
-            "id": "axis_0",
-            "label": "closure",
-            "x": 40,
-            "y": 80,
-            "w": 90,
-            "h": 220,
-            "color": "#7F77DD",
+            "id": "desk",
+            "type": "box",
+            "size": [
+              9,
+              0.3,
+              4
+            ],
+            "position": [
+              0,
+              -0.9,
+              0
+            ],
+            "color": "#6b4f35"
+          },
+          {
+            "id": "board",
+            "type": "box",
+            "size": [
+              7,
+              4,
+              0.2
+            ],
+            "position": [
+              0,
+              1.2,
+              -1.6
+            ],
+            "color": "#d9d2c4"
+          },
+          {
+            "id": "note_read_list",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "read_list",
+            "text": null
+          },
+          {
+            "id": "note_collect_clue",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "collect_clue",
+            "text": null
+          },
+          {
+            "id": "note_cross_examine",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "cross_examine",
+            "text": null
+          },
+          {
+            "id": "note_false_call",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#E24B4A",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "false_call",
+            "text": null
+          },
+          {
+            "id": "note_isolate",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              0.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
             "highlight": true,
-            "before": 20,
-            "after": 80
+            "label": "isolate",
+            "text": "隔离第三名证词，确认替换者"
           },
           {
-            "id": "axis_1",
-            "label": "clue",
-            "x": 170,
-            "y": 252.8,
-            "w": 90,
-            "h": 47.199999999999996,
-            "color": "#1D9E75",
+            "id": "note_name_replacer",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              -1.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.12,
             "highlight": false,
-            "before": 3,
-            "after": 3
+            "label": "name_replacer",
+            "text": null
           },
           {
-            "id": "axis_2",
-            "label": "testimony",
-            "x": 300,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#D85A30",
-            "highlight": false,
-            "before": 0,
-            "after": 0
+            "id": "testimony_link",
+            "type": "line",
+            "from": [
+              -2.4,
+              1.6,
+              -1.3
+            ],
+            "to": [
+              0.8,
+              1.6,
+              -1.3
+            ],
+            "color": "#993C1D",
+            "label": "CONTRADICTION"
           },
           {
-            "id": "axis_3",
-            "label": "breach",
-            "x": 430,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#BA7517",
-            "highlight": false,
-            "before": 0,
-            "after": 0
+            "id": "clock",
+            "type": "cylinder",
+            "size": [
+              0.9,
+              0.12,
+              0.9
+            ],
+            "position": [
+              -3.6,
+              2.8,
+              -1.4
+            ],
+            "color": "#444441",
+            "rotation_z": 2.5,
+            "label": "CLOCK"
+          },
+          {
+            "id": "closure_bar",
+            "type": "box",
+            "size": [
+              5.714285714285714,
+              0.25,
+              0.5
+            ],
+            "position": [
+              -4.2,
+              -0.6,
+              1.2
+            ],
+            "color": "#9FE1CB",
+            "label": "CLOSURE"
+          }
+        ],
+        "camera": {
+          "position": [
+            0,
+            3.5,
+            11
+          ],
+          "look_at": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 42
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a3030",
+            "intensity": 0.9
+          },
+          {
+            "type": "point",
+            "color": "#FAC775",
+            "intensity": 1.1,
+            "position": [
+              0,
+              4,
+              2
+            ]
           }
         ],
         "hud": {
           "instance_id": "NIGHTWATCH07",
           "tick": 5,
+          "event_kind": "isolate",
           "event_label": "隔离第三名证词，确认替换者",
           "axis": "closure",
           "delta": 60,
@@ -509,7 +1299,6 @@
             "breach": 0
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     },
@@ -519,8 +1308,8 @@
         "instance_type": "rule_horror_deduction",
         "tick": 6,
         "profile": "graffiti",
-        "renderer_id": "canvas_2d",
-        "view": "canvas_board",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
         "axis": "closure",
         "delta": 80,
         "axes_before": {
@@ -541,66 +1330,215 @@
         }
       },
       "scene": {
-        "mode": "canvas_2d",
-        "pipeline": "graffiti",
-        "style": {
-          "background": "#fbf4e8",
-          "ink": "#4A1B0C",
-          "accent": "#D85A30"
-        },
-        "rects": [
+        "kind": "archive_scene",
+        "title": "第七夜值守名单 · 档案局夜班室",
+        "objects": [
           {
-            "id": "axis_0",
-            "label": "closure",
-            "x": 40,
-            "y": 80,
-            "w": 90,
-            "h": 220,
-            "color": "#7F77DD",
+            "id": "desk",
+            "type": "box",
+            "size": [
+              9,
+              0.3,
+              4
+            ],
+            "position": [
+              0,
+              -0.9,
+              0
+            ],
+            "color": "#6b4f35"
+          },
+          {
+            "id": "board",
+            "type": "box",
+            "size": [
+              7,
+              4,
+              0.2
+            ],
+            "position": [
+              0,
+              1.2,
+              -1.6
+            ],
+            "color": "#d9d2c4"
+          },
+          {
+            "id": "note_read_list",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "read_list",
+            "text": null
+          },
+          {
+            "id": "note_collect_clue",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              -0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "collect_clue",
+            "text": null
+          },
+          {
+            "id": "note_cross_examine",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.8,
+              1.6,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "cross_examine",
+            "text": null
+          },
+          {
+            "id": "note_false_call",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              2.4,
+              1.6,
+              -1.45
+            ],
+            "color": "#E24B4A",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "false_call",
+            "text": null
+          },
+          {
+            "id": "note_isolate",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              0.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
+            "highlight": false,
+            "label": "isolate",
+            "text": null
+          },
+          {
+            "id": "note_name_replacer",
+            "type": "plane",
+            "size": [
+              1.3,
+              0.9
+            ],
+            "position": [
+              0.0,
+              -1.2,
+              -1.45
+            ],
+            "color": "#FAC775",
+            "opacity": 0.95,
             "highlight": true,
-            "before": 20,
-            "after": 100
+            "label": "name_replacer",
+            "text": "指认替换者并封存名单，结案"
           },
           {
-            "id": "axis_1",
-            "label": "clue",
-            "x": 170,
-            "y": 252.8,
-            "w": 90,
-            "h": 47.199999999999996,
-            "color": "#1D9E75",
-            "highlight": false,
-            "before": 3,
-            "after": 3
+            "id": "clock",
+            "type": "cylinder",
+            "size": [
+              0.9,
+              0.12,
+              0.9
+            ],
+            "position": [
+              -3.6,
+              2.8,
+              -1.4
+            ],
+            "color": "#444441",
+            "rotation_z": 3.0,
+            "label": "CLOCK"
           },
           {
-            "id": "axis_2",
-            "label": "testimony",
-            "x": 300,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#D85A30",
-            "highlight": false,
-            "before": 0,
-            "after": 0
+            "id": "closure_bar",
+            "type": "box",
+            "size": [
+              7.142857142857143,
+              0.25,
+              0.5
+            ],
+            "position": [
+              -4.2,
+              -0.6,
+              1.2
+            ],
+            "color": "#9FE1CB",
+            "label": "CLOSURE"
+          }
+        ],
+        "camera": {
+          "position": [
+            0,
+            3.5,
+            11
+          ],
+          "look_at": [
+            0,
+            0.8,
+            -1
+          ],
+          "fov": 42
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#3a3030",
+            "intensity": 0.9
           },
           {
-            "id": "axis_3",
-            "label": "breach",
-            "x": 430,
-            "y": 260.0,
-            "w": 90,
-            "h": 40.0,
-            "color": "#BA7517",
-            "highlight": false,
-            "before": 0,
-            "after": 0
+            "type": "point",
+            "color": "#FAC775",
+            "intensity": 1.1,
+            "position": [
+              0,
+              4,
+              2
+            ]
           }
         ],
         "hud": {
           "instance_id": "NIGHTWATCH07",
           "tick": 6,
+          "event_kind": "name_replacer",
           "event_label": "指认替换者并封存名单，结案",
           "axis": "closure",
           "delta": 80,
@@ -611,7 +1549,6 @@
             "breach": 0
           }
         },
-        "degraded": false,
         "affects_settlement": false
       }
     }

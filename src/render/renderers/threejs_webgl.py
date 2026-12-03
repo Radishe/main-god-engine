@@ -1,58 +1,42 @@
-"""three.js WebGL 渲染器（D26）：输出真 3D 场景描述供浏览器绘制。
+"""three.js WebGL 渲染器（D26 场景化）：输出剧情 3D 场景供浏览器绘制。
 
-场景含程序化 mesh（柱体）、透视相机、方向光与事件标签；全部由图元数据
-驱动。本模块只产出视图 JSON，不渲染像素、不接触账本、不导入引擎模块。
+优先按副本类型构造剧情场景（穹顶剖面 / 档案室），无剧本时降级为通用
+几何。本模块只产出视图 JSON，不渲染像素、不接触持久状态。
 """
+
+from ..scenes import build_scene
 
 
 def render(frame, bars, bounds):
+    scene = build_scene(frame)
+    if scene is not None:
+        return scene
+
+    # 降级：通用几何（无注册剧本的副本类型）
     camera = {
-        "type": "perspective",
-        "fov": 45,
+        "type": "perspective", "fov": 45,
         "position": [bounds["width"] * 0.9 + 3, 5.5, 8],
         "look_at": [bounds["width"] * 0.45, 1.5, 0],
     }
-    lights = [
-        {"type": "ambient", "color": "#404050", "intensity": 0.6},
-        {"type": "directional", "color": "#ffffff", "intensity": 1.1,
-         "position": [5, 10, 7]},
-    ]
-    meshes = []
+    objects = []
     for index, bar in enumerate(bars):
         h = bar["height"]
-        meshes.append({
-            "id": "axis_%d" % index,
-            "label": bar["name"],
-            "type": "box",
-            "size": [1.0, h, 1.0],
-            "position": [index * 1.8, h / 2.0, 0],
-            "color": bar["color"],
-            "highlight": bar["highlight"],
-            "before": bar["before"],
-            "after": bar["after"],
-            "sign": bar["sign"],
+        objects.append({
+            "id": "axis_%d" % index, "type": "box", "label": bar["name"],
+            "size": [1.0, h, 1.0], "position": [index * 1.8, h / 2.0, 0],
+            "color": bar["color"], "highlight": bar["highlight"],
         })
-    ground = {
-        "id": "ground",
-        "type": "plane",
-        "size": [bounds["width"] + 4, bounds["depth"] + 3],
-        "color": "#1a1a22",
-    }
     return {
-        "mode": "webgl_mesh",
-        "camera": camera,
-        "lights": lights,
-        "meshes": meshes,
-        "ground": ground,
+        "kind": "generic_scene", "title": "通用轴场景",
+        "objects": objects, "camera": camera,
+        "lights": [
+            {"type": "ambient", "color": "#404050", "intensity": 0.8},
+            {"type": "directional", "color": "#ffffff", "intensity": 1.1, "position": [5, 10, 7]},
+        ],
         "hud": {
-            "instance_id": frame["instance_id"],
-            "tick": frame["tick"],
-            "event_kind": frame["event"]["kind"],
-            "event_label": frame["event"]["label"],
-            "axis": frame["axis"],
-            "delta": frame["delta"],
-            "axes": frame["axes_after"],
+            "instance_id": frame["instance_id"], "tick": frame["tick"],
+            "event_kind": frame["event"]["kind"], "event_label": frame["event"]["label"],
+            "axis": frame["axis"], "delta": frame["delta"], "axes": frame["axes_after"],
         },
-        "degraded": False,
-        "affects_settlement": False,
+        "degraded": True, "affects_settlement": False,
     }

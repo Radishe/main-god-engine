@@ -75,14 +75,13 @@ def present(instance_id, meta, axes_before, axes_after, axis, delta, tick, quiet
             instance_id, meta["id"], meta["pipeline"],
             view.get("projection", "?"), view.get("lighting", "?"),
             view.get("asset_hint", "?")), quiet)
-    if meta["pipeline"] == "stylized_graffiti":
-        # 文字叙事副本：把事件 label 作为一段文本吐出（叙事靠 transcript）
+    if meta.get("renderer_id") == "threejs_webgl":
+        say("WEBGL-SCENE %s tick=%d axis=%s delta=%+d axes=%s -> %s "
+            "(three.js story scene compiled, affects_settlement=false)" % (
+                instance_id, tick, axis, delta, axes_before, axes_after), quiet)
+    else:
         say("TEXT %s tick=%d axis=%s delta=%+d readout=%s -> %s" % (
             instance_id, tick, axis, delta, axes_before, axes_after), quiet)
-    else:
-        say("WEBGL-MESH %s tick=%d axis=%s delta=%+d axes=%s -> %s "
-            "(three.js scene compiled, affects_settlement=false)" % (
-                instance_id, tick, axis, delta, axes_before, axes_after), quiet)
 
 
 def play_instance(instance_id, engine, hooks, run_id, *, tick=1, quiet=False):
@@ -142,7 +141,8 @@ def play_instance(instance_id, engine, hooks, run_id, *, tick=1, quiet=False):
         })
         say("FRAMES %s count=%d mode=%s" % (
             instance_id, len(frames),
-            frames[0]["scene"]["mode"] if frames else "none"), quiet)
+            frames[0]["scene"].get("kind") or frames[0]["scene"].get("mode")
+            if frames else "none"), quiet)
 
     # 5. 真实 CLI 校验副本自己的结算清单
     code, out = run_validation_cli(mf_path)
