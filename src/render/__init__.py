@@ -12,6 +12,8 @@ from .registry import (
     resolve_instance,
     describe,
 )
+from .pipeline import compile_frame, renderers
+from .snapshot import build_frame, frame_fingerprint
 
 __all__ = [
     "known_profiles",
@@ -20,4 +22,8 @@ __all__ = [
     "resolve",
     "resolve_instance",
     "describe",
+    "compile_frame",
+    "renderers",
+    "build_frame",
+    "frame_fingerprint",
 ]

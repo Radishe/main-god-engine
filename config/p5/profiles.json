@@ -1,38 +1,45 @@
 {
-  "$comment": "P5 包自有命名空间配置。render_profile 仅是元数据占位（D17），affects_settlement=false；呈现管线切换在原型阶段不触发任何真实渲染。取值与只读契约 gates/stubs/loader.json 保持一致。",
-  "version": 1,
-  "mode": "metadata_placeholder",
+  "$comment": "P5 包呈现管线注册表。按 D26：render_profile 从元数据占位升级为真实管线选择；affects_settlement 恒 false，三枚举值与 gates/stubs/loader.json 保持一致。renderer_id 指向 src/render 的实现，view 指向浏览器查看器形态。",
+  "version": 2,
+  "mode": "active_pipeline",
   "affects_settlement": false,
+  "source": "D26",
   "profiles": {
     "3d": {
       "id": "3d",
       "pipeline": "realistic_3d",
+      "renderer_id": "threejs_webgl",
+      "view": "webgl_mesh",
       "presentation": {
         "projection": "perspective",
-        "lighting": "pbr",
-        "asset_hint": "mesh"
+        "lighting": "phong",
+        "asset_hint": "procedural_geometry"
       },
-      "description": "写实 3D 呈现管线（占位元数据）"
+      "description": "three.js WebGL 真 3D：程序化 mesh + 透视相机 + 光照（D26）"
     },
     "2d_flat": {
       "id": "2d_flat",
       "pipeline": "flat_2d",
+      "renderer_id": "canvas_2d",
+      "view": "canvas_plane",
       "presentation": {
         "projection": "orthographic",
         "lighting": "unlit",
-        "asset_hint": "sprite"
+        "asset_hint": "vector_shape"
       },
-      "description": "平面 2D 呈现管线（占位元数据）"
+      "description": "Canvas 2D 平面矢量呈现（D26）"
     },
     "graffiti": {
       "id": "graffiti",
       "pipeline": "stylized_graffiti",
+      "renderer_id": "canvas_2d",
+      "view": "canvas_board",
       "presentation": {
         "projection": "orthographic",
         "lighting": "toon",
-        "asset_hint": "sprite"
+        "asset_hint": "vector_note"
       },
-      "description": "涂鸦风格呈现管线（占位元数据）"
+      "description": "涂鸦线索墙矢量呈现（D26）"
     }
   }
 }

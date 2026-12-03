@@ -1,0 +1,1190 @@
+{
+  "instance_id": "DOME07",
+  "profile": "3d",
+  "renderer_id": "threejs_webgl",
+  "frames": [
+    {
+      "frame": {
+        "instance_id": "DOME07",
+        "instance_type": "spatial_survival_puzzle",
+        "tick": 1,
+        "profile": "3d",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
+        "axis": "escape",
+        "delta": 16,
+        "axes_before": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "axes_after": {
+          "escape": 28,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "event": {
+          "kind": "map_bulkheads",
+          "label": "对照舱门编号图，排出唯一通路"
+        }
+      },
+      "scene": {
+        "mode": "webgl_mesh",
+        "camera": {
+          "type": "perspective",
+          "fov": 45,
+          "position": [
+            9.48,
+            5.5,
+            8
+          ],
+          "look_at": [
+            3.24,
+            1.5,
+            0
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#404050",
+            "intensity": 0.6
+          },
+          {
+            "type": "directional",
+            "color": "#ffffff",
+            "intensity": 1.1,
+            "position": [
+              5,
+              10,
+              7
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "id": "axis_0",
+            "label": "escape",
+            "type": "box",
+            "size": [
+              1.0,
+              2.68,
+              1.0
+            ],
+            "position": [
+              0.0,
+              1.34,
+              0
+            ],
+            "color": "#7F77DD",
+            "highlight": true,
+            "before": 12,
+            "after": 28,
+            "sign": "up"
+          },
+          {
+            "id": "axis_1",
+            "label": "oxygen",
+            "type": "box",
+            "size": [
+              1.0,
+              7.0,
+              1.0
+            ],
+            "position": [
+              1.8,
+              3.5,
+              0
+            ],
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 100,
+            "after": 100,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_2",
+            "label": "bulkheads",
+            "type": "box",
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "position": [
+              3.6,
+              0.5,
+              0
+            ],
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_3",
+            "label": "depth",
+            "type": "box",
+            "size": [
+              1.0,
+              1.42,
+              1.0
+            ],
+            "position": [
+              5.4,
+              0.71,
+              0
+            ],
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 7,
+            "after": 7,
+            "sign": "flat"
+          }
+        ],
+        "ground": {
+          "id": "ground",
+          "type": "plane",
+          "size": [
+            11.2,
+            5.4
+          ],
+          "color": "#1a1a22"
+        },
+        "hud": {
+          "instance_id": "DOME07",
+          "tick": 1,
+          "event_kind": "map_bulkheads",
+          "event_label": "对照舱门编号图，排出唯一通路",
+          "axis": "escape",
+          "delta": 16,
+          "axes": {
+            "escape": 28,
+            "oxygen": 100,
+            "bulkheads": 0,
+            "depth": 7
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "DOME07",
+        "instance_type": "spatial_survival_puzzle",
+        "tick": 2,
+        "profile": "3d",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
+        "axis": "oxygen",
+        "delta": -24,
+        "axes_before": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "axes_after": {
+          "escape": 12,
+          "oxygen": 76,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "event": {
+          "kind": "flood_level3",
+          "label": "第三层进水，绕行消耗氧气"
+        }
+      },
+      "scene": {
+        "mode": "webgl_mesh",
+        "camera": {
+          "type": "perspective",
+          "fov": 45,
+          "position": [
+            9.48,
+            5.5,
+            8
+          ],
+          "look_at": [
+            3.24,
+            1.5,
+            0
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#404050",
+            "intensity": 0.6
+          },
+          {
+            "type": "directional",
+            "color": "#ffffff",
+            "intensity": 1.1,
+            "position": [
+              5,
+              10,
+              7
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "id": "axis_0",
+            "label": "escape",
+            "type": "box",
+            "size": [
+              1.0,
+              1.72,
+              1.0
+            ],
+            "position": [
+              0.0,
+              0.86,
+              0
+            ],
+            "color": "#7F77DD",
+            "highlight": false,
+            "before": 12,
+            "after": 12,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_1",
+            "label": "oxygen",
+            "type": "box",
+            "size": [
+              1.0,
+              5.56,
+              1.0
+            ],
+            "position": [
+              1.8,
+              2.78,
+              0
+            ],
+            "color": "#1D9E75",
+            "highlight": true,
+            "before": 100,
+            "after": 76,
+            "sign": "down"
+          },
+          {
+            "id": "axis_2",
+            "label": "bulkheads",
+            "type": "box",
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "position": [
+              3.6,
+              0.5,
+              0
+            ],
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_3",
+            "label": "depth",
+            "type": "box",
+            "size": [
+              1.0,
+              1.42,
+              1.0
+            ],
+            "position": [
+              5.4,
+              0.71,
+              0
+            ],
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 7,
+            "after": 7,
+            "sign": "flat"
+          }
+        ],
+        "ground": {
+          "id": "ground",
+          "type": "plane",
+          "size": [
+            11.2,
+            5.4
+          ],
+          "color": "#1a1a22"
+        },
+        "hud": {
+          "instance_id": "DOME07",
+          "tick": 2,
+          "event_kind": "flood_level3",
+          "event_label": "第三层进水，绕行消耗氧气",
+          "axis": "oxygen",
+          "delta": -24,
+          "axes": {
+            "escape": 12,
+            "oxygen": 76,
+            "bulkheads": 0,
+            "depth": 7
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "DOME07",
+        "instance_type": "spatial_survival_puzzle",
+        "tick": 3,
+        "profile": "3d",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
+        "axis": "depth",
+        "delta": -3,
+        "axes_before": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "axes_after": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 4
+        },
+        "event": {
+          "kind": "ascend_shaft",
+          "label": "经维修竖井上升三层"
+        }
+      },
+      "scene": {
+        "mode": "webgl_mesh",
+        "camera": {
+          "type": "perspective",
+          "fov": 45,
+          "position": [
+            9.48,
+            5.5,
+            8
+          ],
+          "look_at": [
+            3.24,
+            1.5,
+            0
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#404050",
+            "intensity": 0.6
+          },
+          {
+            "type": "directional",
+            "color": "#ffffff",
+            "intensity": 1.1,
+            "position": [
+              5,
+              10,
+              7
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "id": "axis_0",
+            "label": "escape",
+            "type": "box",
+            "size": [
+              1.0,
+              1.72,
+              1.0
+            ],
+            "position": [
+              0.0,
+              0.86,
+              0
+            ],
+            "color": "#7F77DD",
+            "highlight": false,
+            "before": 12,
+            "after": 12,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_1",
+            "label": "oxygen",
+            "type": "box",
+            "size": [
+              1.0,
+              7.0,
+              1.0
+            ],
+            "position": [
+              1.8,
+              3.5,
+              0
+            ],
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 100,
+            "after": 100,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_2",
+            "label": "bulkheads",
+            "type": "box",
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "position": [
+              3.6,
+              0.5,
+              0
+            ],
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_3",
+            "label": "depth",
+            "type": "box",
+            "size": [
+              1.0,
+              1.24,
+              1.0
+            ],
+            "position": [
+              5.4,
+              0.62,
+              0
+            ],
+            "color": "#BA7517",
+            "highlight": true,
+            "before": 7,
+            "after": 4,
+            "sign": "down"
+          }
+        ],
+        "ground": {
+          "id": "ground",
+          "type": "plane",
+          "size": [
+            11.2,
+            5.4
+          ],
+          "color": "#1a1a22"
+        },
+        "hud": {
+          "instance_id": "DOME07",
+          "tick": 3,
+          "event_kind": "ascend_shaft",
+          "event_label": "经维修竖井上升三层",
+          "axis": "depth",
+          "delta": -3,
+          "axes": {
+            "escape": 12,
+            "oxygen": 100,
+            "bulkheads": 0,
+            "depth": 4
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "DOME07",
+        "instance_type": "spatial_survival_puzzle",
+        "tick": 4,
+        "profile": "3d",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
+        "axis": "escape",
+        "delta": 28,
+        "axes_before": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "axes_after": {
+          "escape": 40,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "event": {
+          "kind": "reroute",
+          "label": "改道 B4 舱门，确认上层气闸"
+        }
+      },
+      "scene": {
+        "mode": "webgl_mesh",
+        "camera": {
+          "type": "perspective",
+          "fov": 45,
+          "position": [
+            9.48,
+            5.5,
+            8
+          ],
+          "look_at": [
+            3.24,
+            1.5,
+            0
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#404050",
+            "intensity": 0.6
+          },
+          {
+            "type": "directional",
+            "color": "#ffffff",
+            "intensity": 1.1,
+            "position": [
+              5,
+              10,
+              7
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "id": "axis_0",
+            "label": "escape",
+            "type": "box",
+            "size": [
+              1.0,
+              3.4,
+              1.0
+            ],
+            "position": [
+              0.0,
+              1.7,
+              0
+            ],
+            "color": "#7F77DD",
+            "highlight": true,
+            "before": 12,
+            "after": 40,
+            "sign": "up"
+          },
+          {
+            "id": "axis_1",
+            "label": "oxygen",
+            "type": "box",
+            "size": [
+              1.0,
+              7.0,
+              1.0
+            ],
+            "position": [
+              1.8,
+              3.5,
+              0
+            ],
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 100,
+            "after": 100,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_2",
+            "label": "bulkheads",
+            "type": "box",
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "position": [
+              3.6,
+              0.5,
+              0
+            ],
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_3",
+            "label": "depth",
+            "type": "box",
+            "size": [
+              1.0,
+              1.42,
+              1.0
+            ],
+            "position": [
+              5.4,
+              0.71,
+              0
+            ],
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 7,
+            "after": 7,
+            "sign": "flat"
+          }
+        ],
+        "ground": {
+          "id": "ground",
+          "type": "plane",
+          "size": [
+            11.2,
+            5.4
+          ],
+          "color": "#1a1a22"
+        },
+        "hud": {
+          "instance_id": "DOME07",
+          "tick": 4,
+          "event_kind": "reroute",
+          "event_label": "改道 B4 舱门，确认上层气闸",
+          "axis": "escape",
+          "delta": 28,
+          "axes": {
+            "escape": 40,
+            "oxygen": 100,
+            "bulkheads": 0,
+            "depth": 7
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "DOME07",
+        "instance_type": "spatial_survival_puzzle",
+        "tick": 5,
+        "profile": "3d",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
+        "axis": "bulkheads",
+        "delta": 3,
+        "axes_before": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "axes_after": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 3,
+          "depth": 7
+        },
+        "event": {
+          "kind": "seal_bulkhead",
+          "label": "封闭三道失效隔舱"
+        }
+      },
+      "scene": {
+        "mode": "webgl_mesh",
+        "camera": {
+          "type": "perspective",
+          "fov": 45,
+          "position": [
+            9.48,
+            5.5,
+            8
+          ],
+          "look_at": [
+            3.24,
+            1.5,
+            0
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#404050",
+            "intensity": 0.6
+          },
+          {
+            "type": "directional",
+            "color": "#ffffff",
+            "intensity": 1.1,
+            "position": [
+              5,
+              10,
+              7
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "id": "axis_0",
+            "label": "escape",
+            "type": "box",
+            "size": [
+              1.0,
+              1.72,
+              1.0
+            ],
+            "position": [
+              0.0,
+              0.86,
+              0
+            ],
+            "color": "#7F77DD",
+            "highlight": false,
+            "before": 12,
+            "after": 12,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_1",
+            "label": "oxygen",
+            "type": "box",
+            "size": [
+              1.0,
+              7.0,
+              1.0
+            ],
+            "position": [
+              1.8,
+              3.5,
+              0
+            ],
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 100,
+            "after": 100,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_2",
+            "label": "bulkheads",
+            "type": "box",
+            "size": [
+              1.0,
+              1.18,
+              1.0
+            ],
+            "position": [
+              3.6,
+              0.59,
+              0
+            ],
+            "color": "#D85A30",
+            "highlight": true,
+            "before": 0,
+            "after": 3,
+            "sign": "up"
+          },
+          {
+            "id": "axis_3",
+            "label": "depth",
+            "type": "box",
+            "size": [
+              1.0,
+              1.42,
+              1.0
+            ],
+            "position": [
+              5.4,
+              0.71,
+              0
+            ],
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 7,
+            "after": 7,
+            "sign": "flat"
+          }
+        ],
+        "ground": {
+          "id": "ground",
+          "type": "plane",
+          "size": [
+            11.2,
+            5.4
+          ],
+          "color": "#1a1a22"
+        },
+        "hud": {
+          "instance_id": "DOME07",
+          "tick": 5,
+          "event_kind": "seal_bulkhead",
+          "event_label": "封闭三道失效隔舱",
+          "axis": "bulkheads",
+          "delta": 3,
+          "axes": {
+            "escape": 12,
+            "oxygen": 100,
+            "bulkheads": 3,
+            "depth": 7
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "DOME07",
+        "instance_type": "spatial_survival_puzzle",
+        "tick": 6,
+        "profile": "3d",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
+        "axis": "oxygen",
+        "delta": -100,
+        "axes_before": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "axes_after": {
+          "escape": 12,
+          "oxygen": 0,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "event": {
+          "kind": "wrong_turn",
+          "label": "走错舱门，氧气耗尽（死亡支线）"
+        }
+      },
+      "scene": {
+        "mode": "webgl_mesh",
+        "camera": {
+          "type": "perspective",
+          "fov": 45,
+          "position": [
+            9.48,
+            5.5,
+            8
+          ],
+          "look_at": [
+            3.24,
+            1.5,
+            0
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#404050",
+            "intensity": 0.6
+          },
+          {
+            "type": "directional",
+            "color": "#ffffff",
+            "intensity": 1.1,
+            "position": [
+              5,
+              10,
+              7
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "id": "axis_0",
+            "label": "escape",
+            "type": "box",
+            "size": [
+              1.0,
+              1.72,
+              1.0
+            ],
+            "position": [
+              0.0,
+              0.86,
+              0
+            ],
+            "color": "#7F77DD",
+            "highlight": false,
+            "before": 12,
+            "after": 12,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_1",
+            "label": "oxygen",
+            "type": "box",
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "position": [
+              1.8,
+              0.5,
+              0
+            ],
+            "color": "#1D9E75",
+            "highlight": true,
+            "before": 100,
+            "after": 0,
+            "sign": "down"
+          },
+          {
+            "id": "axis_2",
+            "label": "bulkheads",
+            "type": "box",
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "position": [
+              3.6,
+              0.5,
+              0
+            ],
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_3",
+            "label": "depth",
+            "type": "box",
+            "size": [
+              1.0,
+              1.42,
+              1.0
+            ],
+            "position": [
+              5.4,
+              0.71,
+              0
+            ],
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 7,
+            "after": 7,
+            "sign": "flat"
+          }
+        ],
+        "ground": {
+          "id": "ground",
+          "type": "plane",
+          "size": [
+            11.2,
+            5.4
+          ],
+          "color": "#1a1a22"
+        },
+        "hud": {
+          "instance_id": "DOME07",
+          "tick": 6,
+          "event_kind": "wrong_turn",
+          "event_label": "走错舱门，氧气耗尽（死亡支线）",
+          "axis": "oxygen",
+          "delta": -100,
+          "axes": {
+            "escape": 12,
+            "oxygen": 0,
+            "bulkheads": 0,
+            "depth": 7
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "DOME07",
+        "instance_type": "spatial_survival_puzzle",
+        "tick": 7,
+        "profile": "3d",
+        "renderer_id": "threejs_webgl",
+        "view": "webgl_mesh",
+        "axis": "escape",
+        "delta": 68,
+        "axes_before": {
+          "escape": 12,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "axes_after": {
+          "escape": 80,
+          "oxygen": 100,
+          "bulkheads": 0,
+          "depth": 7
+        },
+        "event": {
+          "kind": "surface_airlock",
+          "label": "抵达水面气闸，开舱脱险"
+        }
+      },
+      "scene": {
+        "mode": "webgl_mesh",
+        "camera": {
+          "type": "perspective",
+          "fov": 45,
+          "position": [
+            9.48,
+            5.5,
+            8
+          ],
+          "look_at": [
+            3.24,
+            1.5,
+            0
+          ]
+        },
+        "lights": [
+          {
+            "type": "ambient",
+            "color": "#404050",
+            "intensity": 0.6
+          },
+          {
+            "type": "directional",
+            "color": "#ffffff",
+            "intensity": 1.1,
+            "position": [
+              5,
+              10,
+              7
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "id": "axis_0",
+            "label": "escape",
+            "type": "box",
+            "size": [
+              1.0,
+              5.8,
+              1.0
+            ],
+            "position": [
+              0.0,
+              2.9,
+              0
+            ],
+            "color": "#7F77DD",
+            "highlight": true,
+            "before": 12,
+            "after": 80,
+            "sign": "up"
+          },
+          {
+            "id": "axis_1",
+            "label": "oxygen",
+            "type": "box",
+            "size": [
+              1.0,
+              7.0,
+              1.0
+            ],
+            "position": [
+              1.8,
+              3.5,
+              0
+            ],
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 100,
+            "after": 100,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_2",
+            "label": "bulkheads",
+            "type": "box",
+            "size": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "position": [
+              3.6,
+              0.5,
+              0
+            ],
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0,
+            "sign": "flat"
+          },
+          {
+            "id": "axis_3",
+            "label": "depth",
+            "type": "box",
+            "size": [
+              1.0,
+              1.42,
+              1.0
+            ],
+            "position": [
+              5.4,
+              0.71,
+              0
+            ],
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 7,
+            "after": 7,
+            "sign": "flat"
+          }
+        ],
+        "ground": {
+          "id": "ground",
+          "type": "plane",
+          "size": [
+            11.2,
+            5.4
+          ],
+          "color": "#1a1a22"
+        },
+        "hud": {
+          "instance_id": "DOME07",
+          "tick": 7,
+          "event_kind": "surface_airlock",
+          "event_label": "抵达水面气闸，开舱脱险",
+          "axis": "escape",
+          "delta": 68,
+          "axes": {
+            "escape": 80,
+            "oxygen": 100,
+            "bulkheads": 0,
+            "depth": 7
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    }
+  ]
+}

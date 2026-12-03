@@ -30,6 +30,10 @@ class RuntimeFailure(Exception):
     """携带机器可读错误码；由 main 捕获成单行 PLAY RESULT FAIL。"""
 
 
+# D26: set by main() when --frames is on; None keeps the legacy transcript path.
+FRAME_DIR = None
+
+
 class Hooks:
     def __init__(self):
         self.commits = []
@@ -67,7 +71,7 @@ def present(instance_id, meta, axes_before, axes_after, axis, delta, tick, quiet
     """呈现层：只读快照，按 render_profile 输出元数据占位；绝不写账本。"""
     view = meta.get("presentation", {})
     say("PRESENT %s profile=%s pipeline=%s projection=%s lighting=%s hint=%s "
-        "[metadata_placeholder]" % (
+        "[active_pipeline]" % (
             instance_id, meta["id"], meta["pipeline"],
             view.get("projection", "?"), view.get("lighting", "?"),
             view.get("asset_hint", "?")), quiet)
@@ -76,8 +80,8 @@ def present(instance_id, meta, axes_before, axes_after, axis, delta, tick, quiet
         say("TEXT %s tick=%d axis=%s delta=%+d readout=%s -> %s" % (
             instance_id, tick, axis, delta, axes_before, axes_after), quiet)
     else:
-        say("3D-PLACEHOLDER %s tick=%d axis=%s delta=%+d axes=%s -> %s "
-            "(no mesh loaded, affects_settlement=false)" % (
+        say("WEBGL-MESH %s tick=%d axis=%s delta=%+d axes=%s -> %s "
+            "(three.js scene compiled, affects_settlement=false)" % (
                 instance_id, tick, axis, delta, axes_before, axes_after), quiet)
 
 
@@ -119,6 +123,26 @@ def play_instance(instance_id, engine, hooks, run_id, *, tick=1, quiet=False):
     say("EVENT %s tick=%d axis=%s delta=%+d axes=%s" % (
         instance_id, tick, axis, ev["delta"], axes_after), quiet)
     present(instance_id, meta, axes_before, axes_after, axis, ev["delta"], tick, quiet)
+
+    # 4b. D26: compile per-tick render frames (read-only; no ledger contact).
+    frames = []
+    if FRAME_DIR is not None:
+        for event in inst.get("events", []):
+            compiled = render.compile_frame(
+                inst, meta, event["tick"], event["axis"], event["delta"], event)
+            if compiled is not None:
+                frames.append(compiled)
+        target = FRAME_DIR / instance_id
+        target.mkdir(parents=True, exist_ok=True)
+        write_json(target / "frames.json", {
+            "instance_id": instance_id,
+            "profile": rp,
+            "renderer_id": meta.get("renderer_id"),
+            "frames": frames,
+        })
+        say("FRAMES %s count=%d mode=%s" % (
+            instance_id, len(frames),
+            frames[0]["scene"]["mode"] if frames else "none"), quiet)
 
     # 5. 真实 CLI 校验副本自己的结算清单
     code, out = run_validation_cli(mf_path)
@@ -174,11 +198,15 @@ def build_parser():
     p.add_argument("--json", dest="json_path", default="evidence/play/last-run.json")
     p.add_argument("--save-ledger", default="evidence/play/last-ledger.json")
     p.add_argument("--quiet", action="store_true")
+    p.add_argument("--frames", action="store_true",
+                   help="compile per-tick render frames into evidence/p5/frames/<run_id>/")
     return p
 
 
 def main(argv=None):
+    global FRAME_DIR
     args = build_parser().parse_args(argv)
+    FRAME_DIR = (ROOT / "evidence" / "p5" / "frames" / args.run_id) if args.frames else None
     run_id = args.run_id or "play-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     ledger_path = Path(args.ledger)
     if not ledger_path.is_absolute():

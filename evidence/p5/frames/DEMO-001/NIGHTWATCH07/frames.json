@@ -1,0 +1,619 @@
+{
+  "instance_id": "NIGHTWATCH07",
+  "profile": "graffiti",
+  "renderer_id": "canvas_2d",
+  "frames": [
+    {
+      "frame": {
+        "instance_id": "NIGHTWATCH07",
+        "instance_type": "rule_horror_deduction",
+        "tick": 1,
+        "profile": "graffiti",
+        "renderer_id": "canvas_2d",
+        "view": "canvas_board",
+        "axis": "closure",
+        "delta": 15,
+        "axes_before": {
+          "closure": 20,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "axes_after": {
+          "closure": 35,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "event": {
+          "kind": "read_list",
+          "label": "宣读第七夜值守名单，确认前三行"
+        }
+      },
+      "scene": {
+        "mode": "canvas_2d",
+        "pipeline": "graffiti",
+        "style": {
+          "background": "#fbf4e8",
+          "ink": "#4A1B0C",
+          "accent": "#D85A30"
+        },
+        "rects": [
+          {
+            "id": "axis_0",
+            "label": "closure",
+            "x": 40,
+            "y": 176.0,
+            "w": 90,
+            "h": 124.0,
+            "color": "#7F77DD",
+            "highlight": true,
+            "before": 20,
+            "after": 35
+          },
+          {
+            "id": "axis_1",
+            "label": "clue",
+            "x": 170,
+            "y": 252.8,
+            "w": 90,
+            "h": 47.199999999999996,
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 3,
+            "after": 3
+          },
+          {
+            "id": "axis_2",
+            "label": "testimony",
+            "x": 300,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          },
+          {
+            "id": "axis_3",
+            "label": "breach",
+            "x": 430,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          }
+        ],
+        "hud": {
+          "instance_id": "NIGHTWATCH07",
+          "tick": 1,
+          "event_label": "宣读第七夜值守名单，确认前三行",
+          "axis": "closure",
+          "delta": 15,
+          "axes": {
+            "closure": 35,
+            "clue": 3,
+            "testimony": 0,
+            "breach": 0
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "NIGHTWATCH07",
+        "instance_type": "rule_horror_deduction",
+        "tick": 2,
+        "profile": "graffiti",
+        "renderer_id": "canvas_2d",
+        "view": "canvas_board",
+        "axis": "clue",
+        "delta": 2,
+        "axes_before": {
+          "closure": 20,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "axes_after": {
+          "closure": 20,
+          "clue": 5,
+          "testimony": 0,
+          "breach": 0
+        },
+        "event": {
+          "kind": "collect_clue",
+          "label": "档案柜夹层找到一张旧值班表，第三行不是同一个名字"
+        }
+      },
+      "scene": {
+        "mode": "canvas_2d",
+        "pipeline": "graffiti",
+        "style": {
+          "background": "#fbf4e8",
+          "ink": "#4A1B0C",
+          "accent": "#D85A30"
+        },
+        "rects": [
+          {
+            "id": "axis_0",
+            "label": "closure",
+            "x": 40,
+            "y": 212.0,
+            "w": 90,
+            "h": 88.0,
+            "color": "#7F77DD",
+            "highlight": false,
+            "before": 20,
+            "after": 20
+          },
+          {
+            "id": "axis_1",
+            "label": "clue",
+            "x": 170,
+            "y": 248.0,
+            "w": 90,
+            "h": 52.0,
+            "color": "#1D9E75",
+            "highlight": true,
+            "before": 3,
+            "after": 5
+          },
+          {
+            "id": "axis_2",
+            "label": "testimony",
+            "x": 300,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          },
+          {
+            "id": "axis_3",
+            "label": "breach",
+            "x": 430,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          }
+        ],
+        "hud": {
+          "instance_id": "NIGHTWATCH07",
+          "tick": 2,
+          "event_label": "档案柜夹层找到一张旧值班表，第三行不是同一个名字",
+          "axis": "clue",
+          "delta": 2,
+          "axes": {
+            "closure": 20,
+            "clue": 5,
+            "testimony": 0,
+            "breach": 0
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "NIGHTWATCH07",
+        "instance_type": "rule_horror_deduction",
+        "tick": 3,
+        "profile": "graffiti",
+        "renderer_id": "canvas_2d",
+        "view": "canvas_board",
+        "axis": "closure",
+        "delta": 35,
+        "axes_before": {
+          "closure": 20,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "axes_after": {
+          "closure": 55,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "event": {
+          "kind": "cross_examine",
+          "label": "交叉比对两名职员证词，锁定矛盾"
+        }
+      },
+      "scene": {
+        "mode": "canvas_2d",
+        "pipeline": "graffiti",
+        "style": {
+          "background": "#fbf4e8",
+          "ink": "#4A1B0C",
+          "accent": "#D85A30"
+        },
+        "rects": [
+          {
+            "id": "axis_0",
+            "label": "closure",
+            "x": 40,
+            "y": 128.0,
+            "w": 90,
+            "h": 172.0,
+            "color": "#7F77DD",
+            "highlight": true,
+            "before": 20,
+            "after": 55
+          },
+          {
+            "id": "axis_1",
+            "label": "clue",
+            "x": 170,
+            "y": 252.8,
+            "w": 90,
+            "h": 47.199999999999996,
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 3,
+            "after": 3
+          },
+          {
+            "id": "axis_2",
+            "label": "testimony",
+            "x": 300,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          },
+          {
+            "id": "axis_3",
+            "label": "breach",
+            "x": 430,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          }
+        ],
+        "hud": {
+          "instance_id": "NIGHTWATCH07",
+          "tick": 3,
+          "event_label": "交叉比对两名职员证词，锁定矛盾",
+          "axis": "closure",
+          "delta": 35,
+          "axes": {
+            "closure": 55,
+            "clue": 3,
+            "testimony": 0,
+            "breach": 0
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "NIGHTWATCH07",
+        "instance_type": "rule_horror_deduction",
+        "tick": 4,
+        "profile": "graffiti",
+        "renderer_id": "canvas_2d",
+        "view": "canvas_board",
+        "axis": "breach",
+        "delta": 1,
+        "axes_before": {
+          "closure": 20,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "axes_after": {
+          "closure": 20,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 1
+        },
+        "event": {
+          "kind": "false_call",
+          "label": "门外有人喊名单外的名字（违规支线）"
+        }
+      },
+      "scene": {
+        "mode": "canvas_2d",
+        "pipeline": "graffiti",
+        "style": {
+          "background": "#fbf4e8",
+          "ink": "#4A1B0C",
+          "accent": "#D85A30"
+        },
+        "rects": [
+          {
+            "id": "axis_0",
+            "label": "closure",
+            "x": 40,
+            "y": 212.0,
+            "w": 90,
+            "h": 88.0,
+            "color": "#7F77DD",
+            "highlight": false,
+            "before": 20,
+            "after": 20
+          },
+          {
+            "id": "axis_1",
+            "label": "clue",
+            "x": 170,
+            "y": 252.8,
+            "w": 90,
+            "h": 47.199999999999996,
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 3,
+            "after": 3
+          },
+          {
+            "id": "axis_2",
+            "label": "testimony",
+            "x": 300,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          },
+          {
+            "id": "axis_3",
+            "label": "breach",
+            "x": 430,
+            "y": 257.6,
+            "w": 90,
+            "h": 42.400000000000006,
+            "color": "#BA7517",
+            "highlight": true,
+            "before": 0,
+            "after": 1
+          }
+        ],
+        "hud": {
+          "instance_id": "NIGHTWATCH07",
+          "tick": 4,
+          "event_label": "门外有人喊名单外的名字（违规支线）",
+          "axis": "breach",
+          "delta": 1,
+          "axes": {
+            "closure": 20,
+            "clue": 3,
+            "testimony": 0,
+            "breach": 1
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "NIGHTWATCH07",
+        "instance_type": "rule_horror_deduction",
+        "tick": 5,
+        "profile": "graffiti",
+        "renderer_id": "canvas_2d",
+        "view": "canvas_board",
+        "axis": "closure",
+        "delta": 60,
+        "axes_before": {
+          "closure": 20,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "axes_after": {
+          "closure": 80,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "event": {
+          "kind": "isolate",
+          "label": "隔离第三名证词，确认替换者"
+        }
+      },
+      "scene": {
+        "mode": "canvas_2d",
+        "pipeline": "graffiti",
+        "style": {
+          "background": "#fbf4e8",
+          "ink": "#4A1B0C",
+          "accent": "#D85A30"
+        },
+        "rects": [
+          {
+            "id": "axis_0",
+            "label": "closure",
+            "x": 40,
+            "y": 80,
+            "w": 90,
+            "h": 220,
+            "color": "#7F77DD",
+            "highlight": true,
+            "before": 20,
+            "after": 80
+          },
+          {
+            "id": "axis_1",
+            "label": "clue",
+            "x": 170,
+            "y": 252.8,
+            "w": 90,
+            "h": 47.199999999999996,
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 3,
+            "after": 3
+          },
+          {
+            "id": "axis_2",
+            "label": "testimony",
+            "x": 300,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          },
+          {
+            "id": "axis_3",
+            "label": "breach",
+            "x": 430,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          }
+        ],
+        "hud": {
+          "instance_id": "NIGHTWATCH07",
+          "tick": 5,
+          "event_label": "隔离第三名证词，确认替换者",
+          "axis": "closure",
+          "delta": 60,
+          "axes": {
+            "closure": 80,
+            "clue": 3,
+            "testimony": 0,
+            "breach": 0
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    },
+    {
+      "frame": {
+        "instance_id": "NIGHTWATCH07",
+        "instance_type": "rule_horror_deduction",
+        "tick": 6,
+        "profile": "graffiti",
+        "renderer_id": "canvas_2d",
+        "view": "canvas_board",
+        "axis": "closure",
+        "delta": 80,
+        "axes_before": {
+          "closure": 20,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "axes_after": {
+          "closure": 100,
+          "clue": 3,
+          "testimony": 0,
+          "breach": 0
+        },
+        "event": {
+          "kind": "name_replacer",
+          "label": "指认替换者并封存名单，结案"
+        }
+      },
+      "scene": {
+        "mode": "canvas_2d",
+        "pipeline": "graffiti",
+        "style": {
+          "background": "#fbf4e8",
+          "ink": "#4A1B0C",
+          "accent": "#D85A30"
+        },
+        "rects": [
+          {
+            "id": "axis_0",
+            "label": "closure",
+            "x": 40,
+            "y": 80,
+            "w": 90,
+            "h": 220,
+            "color": "#7F77DD",
+            "highlight": true,
+            "before": 20,
+            "after": 100
+          },
+          {
+            "id": "axis_1",
+            "label": "clue",
+            "x": 170,
+            "y": 252.8,
+            "w": 90,
+            "h": 47.199999999999996,
+            "color": "#1D9E75",
+            "highlight": false,
+            "before": 3,
+            "after": 3
+          },
+          {
+            "id": "axis_2",
+            "label": "testimony",
+            "x": 300,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#D85A30",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          },
+          {
+            "id": "axis_3",
+            "label": "breach",
+            "x": 430,
+            "y": 260.0,
+            "w": 90,
+            "h": 40.0,
+            "color": "#BA7517",
+            "highlight": false,
+            "before": 0,
+            "after": 0
+          }
+        ],
+        "hud": {
+          "instance_id": "NIGHTWATCH07",
+          "tick": 6,
+          "event_label": "指认替换者并封存名单，结案",
+          "axis": "closure",
+          "delta": 80,
+          "axes": {
+            "closure": 100,
+            "clue": 3,
+            "testimony": 0,
+            "breach": 0
+          }
+        },
+        "degraded": false,
+        "affects_settlement": false
+      }
+    }
+  ]
+}
