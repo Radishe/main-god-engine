@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>主神框架 · 真 3D 呈现查看器 (D26)</title>
+<style>
+  body { margin:0; background:#101014; color:#e8e8ee; font-family:system-ui,"Microsoft YaHei",sans-serif; }
+  header { padding:14px 20px; border-bottom:1px solid #2a2a34; }
+  h1 { margin:0 0 4px; font-size:16px; font-weight:500; }
+  .meta { font-size:12px; color:#9a9aa8; }
+  main { display:flex; height:calc(100vh - 64px); }
+  #stage { flex:1; min-width:0; }
+  aside { width:300px; padding:14px; border-left:1px solid #2a2a34; overflow:auto; font-size:13px; }
+  .hud-row { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #22222c; }
+  .hud-row span:last-child { font-variant-numeric:tabular-nums; }
+  .controls { display:flex; gap:8px; align-items:center; padding:10px 20px; border-bottom:1px solid #2a2a34; }
+  button { background:#2d2d3a; color:#e8e8ee; border:1px solid #414152; padding:5px 12px; border-radius:6px; cursor:pointer; }
+  button:hover { background:#3a3a4a; }
+  select { background:#2d2d3a; color:#e8e8ee; border:1px solid #414152; padding:5px; border-radius:6px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; background:#085041; color:#9FE1CB; }
+  .event-note { margin-top:10px; padding:10px; background:#1c1c26; border-left:3px solid #7F77DD; line-height:1.5; }
+  .flat { background:#f4f2ec; }
+  canvas { display:block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>主神框架 · 真 3D 呈现查看器 <span class="badge">D26</span></h1>
+  <div class="meta">three.js WebGL · 程序化 mesh + 透视相机 + 光照 · 只读帧，不触碰账本 · affects_settlement=false</div>
+</header>
+<div class="controls">
+  <button id="prev">◀ 上一 tick</button>
+  <select id="instance"></select>
+  <button id="next">下一 tick ▶</button>
+  <span id="tick-label" class="meta"></span>
+</div>
+<main>
+  <div id="stage"></div>
+  <aside>
+    <div id="hud"></div>
+    <div class="event-note" id="event"></div>
+    <div class="meta" style="margin-top:16px">提示：数据来自 <code>evidence/p5/frames/&lt;run_id&gt;/</code>。轴名来自副本声明，渲染层不写死任何轴。</div>
+  </aside>
+</main>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const stage = document.getElementById('stage');
+const sel = document.getElementById('instance');
+const tickLabel = document.getElementById('tick-label');
+const hud = document.getElementById('hud');
+const eventBox = document.getElementById('event');
+
+let data = {}, currentInstance = '', currentTick = 0;
+let renderer, scene, camera, meshGroup, ctx2d, canvas2d;
+
+function ensure2d() {
+  if (canvas2d) return ctx2d;
+  canvas2d = document.createElement('canvas');
+  stage.appendChild(canvas2d);
+  ctx2d = canvas2d.getContext('2d');
+  return ctx2d;
+}
+
+function loadData(runId) {
+  const base = `../../evidence/p5/frames/${runId}/`;
+  Promise.all(['NIGHTWATCH07','DOME07'].map(id =>
+    fetch(base + id + '/frames.json').then(r => r.json()).catch(() => null)
+  )).then(results => {
+    results.forEach((d, i) => { if (d) data[['NIGHTWATCH07','DOME07'][i]] = d; });
+    sel.innerHTML = Object.keys(data).map(id => `<option value="${id}">${id}</option>`).join('');
+    if (sel.value) showInstance(sel.value);
+  });
+}
+
+function initThree() {
+  renderer = new THREE.WebGLRenderer({ antialias:true });
+  renderer.setPixelRatio(window.devicePixelRatio);
+  stage.appendChild(renderer.domElement);
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color('#101014');
+  camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+  meshGroup = new THREE.Group();
+  scene.add(meshGroup);
+  const amb = new THREE.AmbientLight(0x404050, 0.9); scene.add(amb);
+  const dir = new THREE.DirectionalLight(0xffffff, 1.2); dir.position.set(5,10,7); scene.add(dir);
+  window.addEventListener('resize', resize);
+  animate();
+}
+function resize() {
+  if (!renderer) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+function animate() { requestAnimationFrame(animate); if (renderer && camera) renderer.render(scene, camera); }
+
+function showInstance(id) {
+  currentInstance = id; currentTick = 0; showFrame();
+}
+function showFrame() {
+  const d = data[currentInstance];
+  if (!d || !d.frames.length) return;
+  const compiled = d.frames[currentTick];
+  const s = compiled.scene;
+  tickLabel.textContent = `tick ${currentTick+1} / ${d.frames.length} · ${s.mode}`;
+  if (s.mode === 'webgl_mesh') drawWebGL(s);
+  else drawFlat(s);
+  hud.innerHTML = Object.entries(s.hud.axes).map(([k,v]) =>
+    `<div class="hud-row"><span>${k}</span><span>${v}</span></div>`).join('');
+  eventBox.textContent = `${s.hud.event_kind || ''} · ${s.hud.event_label || ''} · ${s.hud.axis} ${s.hud.delta>0?'+':''}${s.hud.delta}`;
+}
+function drawWebGL(s) {
+  stage.style.background = '';
+  if (!renderer) initThree();
+  if (renderer.domElement) renderer.domElement.style.display='block';
+  if (canvas2d) canvas2d.style.display='none';
+  while (meshGroup.children.length) meshGroup.remove(meshGroup.children[0]);
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(s.ground.size[0], s.ground.size[1]),
+    new THREE.MeshStandardMaterial({ color: s.ground.color, roughness:0.9 }));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -0.01; meshGroup.add(ground);
+  s.meshes.forEach(m => {
+    const geo = new THREE.BoxGeometry(m.size[0], m.size[1], m.size[2]);
+    const mat = new THREE.MeshStandardMaterial({
+      color: m.highlight ? '#FAC775' : m.color,
+      roughness:0.5, metalness:0.1,
+      emissive: m.highlight ? '#854F0B' : '#000000', emissiveIntensity:0.4 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(...m.position);
+    meshGroup.add(mesh);
+    const label = document.createElement('div');
+  });
+  camera.position.set(...s.camera.position);
+  camera.lookAt(...s.camera.look_at);
+  resize();
+}
+function drawFlat(s) {
+  if (renderer && renderer.domElement) renderer.domElement.style.display='none';
+  const c = ensure2d();
+  canvas2d.style.display='block';
+  const w = stage.clientWidth, h = stage.clientHeight;
+  canvas2d.width=w; canvas2d.height=h;
+  ctx2d.fillStyle=s.style.background; ctx2d.fillRect(0,0,w,h);
+  ctx2d.fillStyle=s.style.ink; ctx2d.font='16px system-ui';
+  ctx2d.fillText(`${s.pipeline} · tick ${s.hud.tick} · ${s.hud.event_label||''}`, 24, 36);
+  s.rects.forEach(r => {
+    ctx2d.fillStyle=r.highlight ? s.style.accent : r.color;
+    const x=Math.min(r.x, w-120), y=Math.max(60, h-r.h-40);
+    ctx2d.fillRect(x,y,r.w,r.h);
+    ctx2d.fillStyle=s.style.ink; ctx2d.font='12px system-ui';
+    ctx2d.fillText(`${r.label}`, x+4, y-6);
+    ctx2d.fillText(`${r.after}`, x+16, y+r.h/2);
+  });
+}
+sel.addEventListener('change', e => showInstance(e.target.value));
+document.getElementById('prev').addEventListener('click', () => {
+  const d=data[currentInstance]; if(!d)return;
+  currentTick=(currentTick-1+d.frames.length)%d.frames.length; showFrame();
+});
+document.getElementById('next').addEventListener('click', () => {
+  const d=data[currentInstance]; if(!d)return;
+  currentTick=(currentTick+1)%d.frames.length; showFrame();
+});
+const params = new URLSearchParams(location.search);
+loadData(params.get('run') || 'DEMO-001');
+</script>
+</body>
+</html>
