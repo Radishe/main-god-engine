@@ -1,0 +1,21 @@
+{
+  "$comment": "空间解谜/生存副本。escape 为唯一结算承载轴；oxygen/bulkheads/depth 仅供呈现层与作者侧死亡门。events 单 tick、单轴、整数 delta，相对入场基准累计；apply_event 每次重算不累计。volume=80，与 A 的 100 刻意不同，均为作者自报理论最高分。render_profile=3d 为占位元数据，affects_settlement=false。",
+  "instance_id": "DOME07",
+  "instance_type": "spatial_survival_puzzle",
+  "axes": {"escape": 12, "oxygen": 100, "bulkheads": 0, "depth": 7},
+  "events": [
+    {"tick": 1, "kind": "map_bulkheads",   "axis": "escape",    "delta": 16,  "label": "对照舱门编号图，排出唯一通路"},
+    {"tick": 2, "kind": "flood_level3",    "axis": "oxygen",    "delta": -24, "label": "第三层进水，绕行消耗氧气"},
+    {"tick": 3, "kind": "ascend_shaft",    "axis": "depth",     "delta": -3,  "label": "经维修竖井上升三层"},
+    {"tick": 4, "kind": "reroute",         "axis": "escape",    "delta": 28,  "label": "改道 B4 舱门，确认上层气闸"},
+    {"tick": 5, "kind": "seal_bulkhead",   "axis": "bulkheads", "delta": 3,   "label": "封闭三道失效隔舱"},
+    {"tick": 6, "kind": "wrong_turn",      "axis": "oxygen",    "delta": -100,"label": "走错舱门，氧气耗尽（死亡支线）"},
+    {"tick": 7, "kind": "surface_airlock", "axis": "escape",    "delta": 68,  "label": "抵达水面气闸，开舱脱险"}
+  ],
+  "render_profile": "3d",
+  "asset_ids": [],
+  "settlement_evidence": {
+    "volume": 80,
+    "completion_basis": "终态 tick=surface_airlock；score=escape(终态快照)；满额 escape=80=volume；作者侧门控：任一快照 oxygen<=0 时不得触发 surface_airlock，按未完成结算"
+  }
+}

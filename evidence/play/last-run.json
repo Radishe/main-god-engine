@@ -1,0 +1,86 @@
+{
+  "run_id": "DEMO-001",
+  "ledger_source": "gates/fixtures/f3-ledger.json",
+  "instances": [
+    {
+      "instance_id": "NIGHTWATCH07",
+      "profile": "graffiti",
+      "pipeline": "stylized_graffiti",
+      "markers": [
+        "notarized_axes",
+        "notarized_assets",
+        "snapshot_frozen"
+      ],
+      "tick": 1,
+      "axis": "closure",
+      "delta": 15,
+      "axes_before": {
+        "closure": 20,
+        "clue": 3,
+        "testimony": 0,
+        "breach": 0
+      },
+      "axes_after": {
+        "closure": 35,
+        "clue": 3,
+        "testimony": 0,
+        "breach": 0
+      },
+      "sha_before": "51bae8da145aab918ecde10f732b795cefdf8d94a0ee0c511ede21b62c3264ed",
+      "sha_after": "1efa903b84161fae3a96b0380680a23fbb6ce97f206d05fe38243553ca8741e3",
+      "payout": 200,
+      "credits_before": 1000,
+      "credits_after": 1200
+    },
+    {
+      "instance_id": "DOME07",
+      "profile": "3d",
+      "pipeline": "realistic_3d",
+      "markers": [
+        "notarized_axes",
+        "notarized_assets",
+        "snapshot_frozen"
+      ],
+      "tick": 1,
+      "axis": "escape",
+      "delta": 16,
+      "axes_before": {
+        "escape": 12,
+        "oxygen": 100,
+        "bulkheads": 0,
+        "depth": 7
+      },
+      "axes_after": {
+        "escape": 28,
+        "oxygen": 100,
+        "bulkheads": 0,
+        "depth": 7
+      },
+      "sha_before": "1efa903b84161fae3a96b0380680a23fbb6ce97f206d05fe38243553ca8741e3",
+      "sha_after": "5f06b6e062daae18c4b8f52ffd82c1560e5a3f63fc3982a7bf155517694325a0",
+      "payout": 160,
+      "credits_before": 1200,
+      "credits_after": 1360
+    }
+  ],
+  "commits": [
+    [
+      "NIGHTWATCH07",
+      200
+    ],
+    [
+      "DOME07",
+      160
+    ]
+  ],
+  "final_ledger": {
+    "reincarnator_id": "R-0001",
+    "credits": 1360,
+    "ability_ids": [],
+    "item_ids": [],
+    "permanent_death": false
+  },
+  "ledger_sha_before": "51bae8da145aab918ecde10f732b795cefdf8d94a0ee0c511ede21b62c3264ed",
+  "ledger_sha_after": "5f06b6e062daae18c4b8f52ffd82c1560e5a3f63fc3982a7bf155517694325a0",
+  "verdict": "PASS"
+}

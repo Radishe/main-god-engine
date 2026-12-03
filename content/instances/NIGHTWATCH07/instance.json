@@ -1,0 +1,21 @@
+{
+  "$comment": "规则怪谈/社交推理文字副本。closure 为唯一结算承载轴；clue/testimony/breach 仅供呈现层与作者侧可达性判断。events 单 tick、单轴、整数 delta，相对入场基准累计（apply_event 每次从原始 axes 重算，不累计）。volume=100 为作者自报理论最高分，非 D1 的 12；T4 上限仍 UNRATIFIED，未偷渡。render_profile=graffiti 为 A 档占位（叙事靠 events label 与 transcript 文本），affects_settlement=false。",
+  "instance_id": "NIGHTWATCH07",
+  "instance_type": "rule_horror_deduction",
+  "scene_tag": "peaceful",
+  "axes": {"closure": 20, "clue": 3, "testimony": 0, "breach": 0},
+  "events": [
+    {"tick": 1, "kind": "read_list",     "axis": "closure", "delta": 15, "label": "宣读第七夜值守名单，确认前三行"},
+    {"tick": 2, "kind": "collect_clue",  "axis": "clue",     "delta": 2,  "label": "档案柜夹层找到一张旧值班表，第三行不是同一个名字"},
+    {"tick": 3, "kind": "cross_examine", "axis": "closure", "delta": 35, "label": "交叉比对两名职员证词，锁定矛盾"},
+    {"tick": 4, "kind": "false_call",    "axis": "breach",   "delta": 1,  "label": "门外有人喊名单外的名字（违规支线）"},
+    {"tick": 5, "kind": "isolate",       "axis": "closure", "delta": 60, "label": "隔离第三名证词，确认替换者"},
+    {"tick": 6, "kind": "name_replacer", "axis": "closure", "delta": 80, "label": "指认替换者并封存名单，结案"}
+  ],
+  "render_profile": "graffiti",
+  "asset_ids": [],
+  "settlement_evidence": {
+    "volume": 100,
+    "completion_basis": "终态 tick=name_replacer；score=closure(终态快照)；满额 closure=100=volume；触发 false_call 则不得指认，closure 停在 20 → rate 0.20 → E 档"
+  }
+}

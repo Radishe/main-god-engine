@@ -1,0 +1,10 @@
+{
+  "instance_id": "NIGHTWATCH07",
+  "reincarnator_id": "R-0001",
+  "completion": "success",
+  "credit_delta": 0,
+  "ability_ids": [],
+  "item_ids": [],
+  "idempotency_key": "NIGHTWATCH07-R0001-001",
+  "claims": "{\"schema_version\":1,\"score\":100,\"volume\":100,\"main_share\":1.0,\"side_share\":0.0,\"main_failed\":false,\"event_flags\":[\"read_list\",\"collect_clue\",\"cross_examine\",\"isolate\",\"name_replacer\"]}"
+}
