@@ -30,8 +30,9 @@ __pycache__/
 # 网页另存为会产生一个同名 _files/ 资源目录（JS/CSS/图标，体积大且无内容）
 *_files/
 *.html
-# D26: the browser viewer is a first-class deliverable, not a saved page
+# D26/D27: the browser viewers are first-class deliverables, not saved pages
 !tools/viewer/index.html
+!tools/viewer/play.html
 
 # ---- 一次性抓取产物 ----
 # 若重新抓取分享链接，产生的原始 JSON/临时文本不入库

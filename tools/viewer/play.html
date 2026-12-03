@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>主神框架 · 可玩 3D 副本 (D27)</title>
+<style>
+  body { margin:0; background:#0e0e13; color:#e8e8ee; font-family:system-ui,"Microsoft YaHei",sans-serif; }
+  header { padding:12px 20px; border-bottom:1px solid #2a2a34; display:flex; align-items:center; gap:16px; }
+  h1 { margin:0; font-size:16px; font-weight:500; }
+  .badge { padding:2px 8px; border-radius:10px; font-size:11px; background:#085041; color:#9FE1CB; }
+  .credits { margin-left:auto; font-size:14px; }
+  .credits b { color:#FAC775; font-variant-numeric:tabular-nums; }
+  main { display:flex; height:calc(100vh - 56px); }
+  #stage { flex:1; min-width:0; position:relative; overflow:hidden; }
+  #canvas-host { position:absolute; inset:0; }
+  #overlay { position:absolute; inset:0; pointer-events:none; z-index:2; }
+  #title { position:absolute; top:14px; left:18px; font-size:15px; color:#FAC775; }
+  #labels { position:absolute; inset:0; }
+  .tag { position:absolute; font-size:10px; color:#cfcfdd; background:#1a1a24cc; padding:2px 6px; border-radius:4px; transform:translate(-50%,-50%); white-space:nowrap; }
+  aside { width:340px; border-left:1px solid #2a2a34; padding:16px; overflow-y:auto; font-size:13px; }
+  .card { background:#191922; border:1px solid #2a2a34; border-radius:10px; padding:14px; margin-bottom:12px; }
+  .card h2 { margin:0 0 8px; font-size:14px; font-weight:500; }
+  .opt { display:block; width:100%; text-align:left; background:#24242f; color:#e8e8ee;
+         border:1px solid #3a3a48; border-radius:8px; padding:10px 12px; margin-top:8px;
+         cursor:pointer; font-size:13px; line-height:1.4; }
+  .opt:hover { background:#313142; border-color:#7F77DD; }
+  .log { font-size:12px; line-height:1.7; color:#b8b8c6; }
+  .log div { padding:3px 0; border-bottom:1px solid #22222c; }
+  .ending { padding:12px; border-radius:8px; background:#1c1c26; border-left:3px solid #7F77DD; line-height:1.6; }
+  .ending.fail { border-left-color:#E24B4A; }
+  .axis-grid { display:grid; grid-template-columns:1fr auto; gap:4px 12px; font-size:12px; }
+  .muted { color:#8a8a98; font-size:12px; }
+  button.small { background:#2d2d3a; color:#e8e8ee; border:1px solid #414152; padding:5px 10px; border-radius:6px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>主神框架 · 可玩 3D 副本 <span class="badge">D27</span></h1>
+  <span class="credits">账本 credits <b id="credits">…</b></span>
+</header>
+<main>
+  <div id="stage">
+    <div id="canvas-host"></div>
+    <div id="overlay"><div id="title"></div><div id="labels"></div></div>
+  </div>
+  <aside>
+    <div class="card">
+      <h2>选择副本</h2>
+      <button class="opt" data-instance="NIGHTWATCH07">《第七夜值守名单》<br><span class="muted">规则怪谈 · 文字叙事 · 违例失败</span></button>
+      <button class="opt" data-instance="DOME07">《穹顶七层》<br><span class="muted">空间解谜 · 3D 舱室 · 缺氧失败</span></button>
+    </div>
+    <div class="card" id="decision-card" style="display:none">
+      <h2 id="prompt"></h2>
+      <div id="options"></div>
+    </div>
+    <div class="card" id="result-card" style="display:none">
+      <h2>结算回执</h2>
+      <div class="ending" id="ending"></div>
+      <div style="margin-top:10px" class="axis-grid" id="axis-grid"></div>
+      <div style="margin-top:10px" id="payout-line"></div>
+    </div>
+    <div class="card">
+      <h2>本局事件流 <button class="small" id="reset">重置账本</button></h2>
+      <div class="log" id="log"></div>
+    </div>
+  </aside>
+</main>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const host = document.getElementById('canvas-host');
+const titleEl = document.getElementById('title');
+const labels = document.getElementById('labels');
+const creditsEl = document.getElementById('credits');
+const decisionCard = document.getElementById('decision-card');
+const promptEl = document.getElementById('prompt');
+const optionsEl = document.getElementById('options');
+const resultCard = document.getElementById('result-card');
+const endingEl = document.getElementById('ending');
+const axisGrid = document.getElementById('axis-grid');
+const payoutLine = document.getElementById('payout-line');
+const logEl = document.getElementById('log');
+const SCRIPTS = window.__SCRIPTS__ || null;
+
+let renderer, scene, camera, objGroup, currentScene = null;
+let runSeq = 0;
+
+function initThree() {
+  renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(window.devicePixelRatio);
+  host.appendChild(renderer.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color('#0e0e13');
+  camera = new THREE.PerspectiveCamera(45,1,0.1,500);
+  objGroup = new THREE.Group(); scene.add(objGroup);
+  window.addEventListener('resize', resize); animate();
+}
+function resize(){ if(!renderer)return; const w=host.clientWidth,h=host.clientHeight;
+  renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+function animate(){ requestAnimationFrame(animate); if(renderer&&camera) renderer.render(scene,camera); }
+
+function label(text,x,y,z,color){
+  const v=new THREE.Vector3(x,y,z).project(camera); if(v.z>1)return;
+  const el=document.createElement('div'); el.className='tag'; el.textContent=text;
+  el.style.left=((v.x*0.5+0.5)*host.clientWidth)+'px';
+  el.style.top=((-v.y*0.5+0.5)*host.clientHeight)+'px';
+  if(color) el.style.borderLeft='2px solid '+color;
+  labels.appendChild(el);
+}
+
+function drawScene(s, stepIndex){
+  if(!renderer) initThree();
+  while(objGroup.children.length){ const c=objGroup.children[0]; objGroup.remove(c);
+    if(c.geometry)c.geometry.dispose(); if(c.material)c.material.dispose(); }
+  scene.children.filter(x=>x.isLight).forEach(l=>scene.remove(l)); labels.innerHTML='';
+  scene.background=new THREE.Color(s.kind==='archive_scene'?'#161218':'#0e0e13');
+  const cam=s.camera||{position:[14,7,18],look_at:[0,0,0],fov:45};
+  camera.fov=cam.fov||45; camera.position.set(...cam.position); camera.lookAt(...cam.look_at);
+  camera.updateProjectionMatrix(); camera.updateMatrixWorld(); resize();
+  (s.lights||[]).forEach(l=>{ let light;
+    if(l.type==='ambient')light=new THREE.AmbientLight(l.color,l.intensity);
+    else if(l.type==='point')light=new THREE.PointLight(l.color,l.intensity,80);
+    else light=new THREE.DirectionalLight(l.color,l.intensity);
+    if(l.position)light.position.set(...l.position); scene.add(light); });
+  (s.objects||[]).forEach(o=>{
+    const sz=o.size||[1,1,1]; let geo;
+    if(o.type==='box')geo=new THREE.BoxGeometry(sz[0],sz[1],sz[2]);
+    else if(o.type==='sphere')geo=new THREE.SphereGeometry(sz[0]/2,20,12);
+    else if(o.type==='cylinder')geo=new THREE.CylinderGeometry(sz[0]/2,sz[0]/2,sz[1],20);
+    else if(o.type==='plane')geo=new THREE.PlaneGeometry(sz[0],sz[1]);
+    else if(o.type==='line'){
+      const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...o.from),new THREE.Vector3(...o.to)]);
+      objGroup.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:o.color||'#993C1D'}))); return; }
+    else return;
+    const mat=new THREE.MeshStandardMaterial({color:o.highlight?'#FAC775':(o.color||'#888780'),
+      wireframe:!!o.wireframe, transparent:o.opacity!==undefined&&o.opacity<1,
+      opacity:o.opacity!==undefined?o.opacity:1, roughness:0.6, metalness:0.1,
+      emissive:o.highlight?'#854F0B':'#000000', emissiveIntensity:0.4, side:THREE.DoubleSide});
+    const mesh=new THREE.Mesh(geo,mat); mesh.position.set(...(o.position||[0,0,0]));
+    if(o.rotate_flat)mesh.rotation.x=-Math.PI/2; if(o.rotation_z)mesh.rotation.z=o.rotation_z;
+    objGroup.add(mesh);
+    if(o.label && (stepIndex===undefined || o.highlight)) label(o.label,...(o.position||[0,0,0]));
+  });
+}
+
+async function refreshState(){
+  const d=await fetch('/api/state').then(r=>r.json());
+  creditsEl.textContent=d.credits;
+  logEl.innerHTML=d.runs.map(r=>`<div>${r.instance_id} · ${r.option} → ${r.completion} <b style="color:${r.delta>=0?'#9FE1CB':'#F09595'}">${r.delta>=0?'+':''}${r.delta}</b></div>`).join('')||'<span class="muted">尚未结算任何副本</span>';
+}
+
+// 加载帧数据用于场景绘制（每个 tick 一帧）
+let frames={};
+async function loadFrames(iid){
+  if(frames[iid])return frames[iid];
+  try{ const d=await fetch(`../../evidence/p5/frames/DEMO-001/${iid}/frames.json`).then(r=>r.json());
+    frames[iid]=d.frames; return d.frames; }catch(e){return null;}
+}
+
+document.querySelectorAll('[data-instance]').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const iid=btn.dataset.instance;
+    decisionCard.style.display='block'; resultCard.style.display='none';
+    // 从服务端剧本取决策（后端同步到 /api/scripts）
+    const scripts=await fetch('/api/scripts').then(r=>r.json());
+    const decision=scripts[iid].decisions[0];
+    promptEl.textContent=`《${iid}》 · ${decision.prompt}`;
+    optionsEl.innerHTML=decision.options.map(o=>`<button class="opt" data-opt="${o.id}">${o.label}</button>`).join('');
+    optionsEl.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click',()=>play(iid,b.dataset.opt)));
+    const f=await loadFrames(iid); if(f&&f.length) drawScene(f[0].scene,0);
+    titleEl.textContent=iid==='DOME07'?'穹顶七层 · 海下观测站':'第七夜值守名单 · 档案局夜班室';
+  });
+});
+
+async function play(iid,opt){
+  const runId='GAME-'+(++runSeq);
+  const resp=await fetch('/api/play',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({instance_id:iid,option:opt,'run-id':runId})}).then(r=>r.json());
+  if(!resp.ok){ alert('结算失败：'+resp.error); return; }
+  const r=resp.result;
+  resultCard.style.display='block';
+  endingEl.textContent=r.ending; endingEl.className='ending'+(r.completion==='success'?'':' fail');
+  axisGrid.innerHTML=Object.entries(r.axes_final).map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+  payoutLine.innerHTML=`completion=<b>${r.completion}</b> · score=${r.score}/${r.volume} · <b style="color:${r.delta>=0?'#9FE1CB':'#F09595'}">${r.delta>=0?'+':''}${r.delta} credits</b>`;
+  optionsEl.innerHTML='';
+  // 逐步回放事件流：每步用对应帧绘制场景
+  const f=await loadFrames(iid);
+  if(f){ for(let i=0;i<r.steps.length;i++){
+      const step=r.steps[i];
+      const frame=f.find(x=>x.frame.tick===step.tick);
+      if(frame) drawScene(frame.scene,i);
+      await new Promise(res=>setTimeout(res,500));
+  }}
+  refreshState();
+}
+
+document.getElementById('reset').addEventListener('click',async()=>{
+  await fetch('/api/reset',{method:'POST'}); await refreshState();
+  decisionCard.style.display='none'; resultCard.style.display='none';
+});
+
+refreshState();
+// 支持 URL ?auto=NIGHTWATCH07 直接进入副本（也便于自动化验证）
+const auto = new URLSearchParams(location.search).get('auto');
+if (auto) {
+  const btn = document.querySelector(`[data-instance="${auto}"]`);
+  if (btn) btn.click();
+}
+</script>
+</body>
+</html>
