@@ -48,6 +48,7 @@
     {"id": "C33", "name": "桩一致性：各包实现与共享契约桩字段/接口对齐", "source": "审查发现 · 并行不跑偏核心", "package": "PX", "kind": "integration", "tests": ["X02-01"], "note": "此前完全空白"},
     {"id": "C34", "name": "配置变更回归：S3 定稿后 S1 不变量仍全绿", "source": "审查发现 · 配置变更回归", "package": "PX", "kind": "cross_stage", "tests": ["X03-01"], "note": "此前只有隐式全量跑，无显式契约与证据"},
     {"id": "C35", "name": "包合并集成：各包独立绿不等于合并后绿", "source": "审查发现 · 多 agent 头号风险", "package": "PX", "kind": "integration", "tests": ["X04-01"], "note": "此前完全空白；G1 只覆盖窄路径"},
-    {"id": "C36", "name": "变异验证：测试必须能杀死实现", "source": "00 §0.7 已要求但无门禁", "package": "PX", "kind": "integration", "tests": ["X05-01"], "note": "此前只有文字要求，无测试与证据检查"}
+    {"id": "C36", "name": "变异验证：测试必须能杀死实现", "source": "00 §0.7 已要求但无门禁", "package": "PX", "kind": "integration", "tests": ["X05-01"], "note": "此前只有文字要求，无测试与证据检查"},
+    {"id": "C37", "name": "双副本运行时：一条命令串异构副本真实结算", "source": "00 §13.36 / 双副本执行方案", "package": "PX", "kind": "golden", "tests": ["X08-01"], "note": "B 档登记：tools/play.py 真跑两副本，credits 1000->1360，SHA 仅在 settle 变化"}
   ]
 }
