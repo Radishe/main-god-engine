@@ -30,34 +30,39 @@
 
 ---
 
-## 当前状态：地基已完成，可以开放贡献
+## 当前状态：空间已立，可以往里填
 
-| 地基 | 状态 |
+| 组成 | 状态 |
 | :--- | :--- |
-| 规则决议台账（D1~D24） | 闭环，无待拍板项 |
-| 主神引擎原型（Python） | 可跑：申报 → 公证 → 结算 → 账本落定 |
+| 空间设定 | [`docs/10-主神空间调性设定.md`](docs/10-主神空间调性设定.md)（世界观气质、主神三条性格）+ 01~09 设计文档 |
+| 规则决议台账（D1~D28） | 已拍板；轴范围/税率/体量上限维持不拍（不发明） |
+| 主神引擎（Python） | 可跑：申报 → 公证 → 结算 → 账本落定 |
 | 结算接口 + Schema + validation CLI | 社区众创的命门，已扎实 |
 | 异构副本验证 | D1 / D2 全链通过，账本零污染 |
-| 门禁 + CI + 治理（CODEOWNERS、gate-approved） | 生效，防作弊、防倒退 |
+| 呈现与可玩示例 | 场景化 3D（three.js）+ 可玩副本（D26/D27）；是**能力样板**，不是贡献门槛 |
+| 门禁 + CI + 治理 | CI 每次 PR 跑 coverage/baseline/invariants；合入靠 owner 直合，`required_status_checks` 未设为阻塞 |
 
-**下一步**：按愿景本来就该开放社区贡献副本了。地基已稳，往接口上追加配置即可，不需要重新设计。
+**下一步**：往里填副本——你自己填、别人也能填。加一个可玩副本 = 写一份 `instance.json`（含可选 `decisions`），不改引擎代码。呈现与交互的样板见 `tools/viewer/`。
 
 ---
 
-## 给副本作者（想贡献剧本）
+## 给副本作者（想往里填内容）
 
-1. 先读 [`docs/SCHEMA.md`](docs/SCHEMA.md)——声明式副本与结算清单的字段契约。
-2. 参考现成副本 [`content/instances/D1`](content/instances/D1)、[`content/instances/D2`](content/instances/D2)。
+0. 先读 [`docs/10-主神空间调性设定.md`](docs/10-主神空间调性设定.md)——这个世界的气质与主神的性格；再按需读 01~09 设计文档。
+1. 读 [`docs/SCHEMA.md`](docs/SCHEMA.md)——声明式副本与结算清单的字段契约。
+2. 参考现成副本 [`content/instances/D1`](content/instances/D1)、[`content/instances/D2`](content/instances/D2)；想做可玩副本，加 `instance.json` 里可选的 `decisions` 字段（tick 子集 + completion + 文案），参考 [`content/instances/NIGHTWATCH07`](content/instances/NIGHTWATCH07) 与 [`content/instances/DOME07`](content/instances/DOME07)。
 3. 提交前用 `python tools/validate.py <你的结算清单.json>` 自检，退出码 0 才算合规。
 4. 贡献流程见 [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)；审核标准见 [`docs/REVIEW.md`](docs/REVIEW.md)。
 
-**红线**：副本只能交数据，不能含 `settle()`、账本写入、引擎导入；未知场景标签、字段集扩展都会被拒。
+**红线**：副本只能交数据，不能含 `settle()`、账本写入、引擎导入；未知场景标签、字段集扩展都会被拒；不要发明未拍板数值（税率、体量上限、轴范围）。
+
+**可玩样板**：`python tools/game.py --port 8900`，浏览器打开 `http://127.0.0.1:8900/tools/viewer/play.html`。新副本只要带 `decisions` 字段就会被自动发现——加内容不用改 Python。
 
 ---
 
 ## 给维护者（规则与门禁）
 
-- **设计结论与历史**：[`docs/设计决议记录.md`](docs/设计决议记录.md)（D1~D24，含被推翻设定）、[`docs/技术债与盲点.md`](docs/技术债与盲点.md)。
+- **设计结论与历史**：[`docs/设计决议记录.md`](docs/设计决议记录.md)（D1~D28，含被推翻设定）、[`docs/技术债与盲点.md`](docs/技术债与盲点.md)。
 - **文档导航**：[`docs/README.md`](docs/README.md)。
 - **门禁系统怎么运作、怎么复用**：[`docs/GATES-门禁系统手册.md`](docs/GATES-门禁系统手册.md)。
 - **验收契约**：[`docs/00-阶段与验收标准.md`](docs/00-阶段与验收标准.md)，判定权在 `gates/manifest.json` + `gates/check.py`，退出码即判定。
@@ -71,7 +76,7 @@ python gates/check.py --coverage      # HANDOFF: READY = 可放手
 python tools/validate.py gates/fixtures/f4-settlement.json
 ```
 
-CI 在每次 PR 跑 coverage / baseline ratchet / invariants 与结算清单校验；改裁判面（`gates/`、`.github/`、`config/`、`docs/设计决议记录.md`）需 `gate-approved` 标签，见 [`.github/CODEOWNERS`](.github/CODEOWNERS)。
+CI 在每次 PR 跑 coverage / baseline ratchet / invariants 与结算清单校验；改裁判面（`gates/`、`.github/`、`config/`、`docs/设计决议记录.md`）需 `gate-approved` 标签，见 [`.github/CODEOWNERS`](.github/CODEOWNERS)。注意 `required_status_checks` 当前为空——CI 会跑但不阻塞合入，合入由 owner 执行；不要把「CI 绿」误当成机制强拦。
 
 验收证据由测试运行时生成、纳入版本历史，见 `evidence/`（S0~S4、sc、int、content 各阶段）。CI 可复现性的日志路径登记于 `evidence/s4/g1-03.txt`（S4-G1-03 要求此路径在 README 可查）。
 
@@ -79,4 +84,4 @@ CI 在每次 PR 跑 coverage / baseline ratchet / invariants 与结算清单校�
 
 ## 一句话
 
-**把主神做成开源引擎，把剧本做成社区数据，用一条不可越界的结算接口让两者安全共存。** 地基已打完，众创可以开始。
+**把主神做成开源引擎，把剧本做成社区数据，用一条不可越界的结算接口让两者安全共存。** 空间已立，往里填——你自己填，别人也能填。

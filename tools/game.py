@@ -1,9 +1,11 @@
 """tools/game.py — 可玩 3D 副本的本地游戏服务（D27）。
 
 浏览器玩家做选择 -> 服务端用**真实** loader 声明 / scoring / Engine.settle
-结算 -> 返回账本变化。不伪造账本、不绕过结算、不发明规则：每个选项只决定
-「本局走副本声明里的哪些事件」，终态轴值由这些事件的 delta 累计得出，
-completion 由剧本的结局分支决定，payout 一律由引擎按 D20 重算。
+结算 -> 返回账本变化。不伪造账本、不绕过结算、不发明规则：决策剧本在副本
+自己的 instance.json 的 `decisions` 字段里（D28 下沉），加可玩副本 = 写 JSON、
+不改本文件；每个选项只选「走副本声明里的哪些 tick」，终态轴值取该路径最后
+一个 tick 的 loader 单 tick 快照（与渲染帧同语义），completion 由数据声明，
+payout 一律由引擎按 D20 重算。
 
 只依赖 Python 标准库。启动：
     python tools/game.py --port 8900
@@ -26,32 +28,21 @@ import src.loader as loader
 import src.notary as notary
 import vocab as vocabulary
 
-# 决策剧本：选项 -> (走的 tick 列表, completion, 结局文案)。
-# tick 全部来自副本自己的 events，不新增事件、不发明数值。
-SCRIPTS = {
-    "NIGHTWATCH07": {
-        "decisions": [
-            {"id": "false_call", "prompt": "门外有人喊你的名字——那名字不在名单上。你怎么办？",
-             "options": [
-                 {"id": "ignore", "label": "不应答，继续核对名单", "ticks": [1, 2, 3, 5, 6],
-                  "completion": "success", "ending": "你在名单第四行画了圈。清晨，那一行空了。"},
-                 {"id": "answer", "label": "应答那个名字（违规）", "ticks": [1, 2, 3, 4],
-                  "completion": "failure", "ending": "你回应了不该回应的名字。名单上的你被替换了。"},
-             ]},
-        ],
-    },
-    "DOME07": {
-        "decisions": [
-            {"id": "bulkhead", "prompt": "第三层进水，前方两条舱门：一条通向维修竖井，一条已经变形。",
-             "options": [
-                 {"id": "right", "label": "走完好的舱门，继续上升", "ticks": [1, 2, 3, 4, 5, 7],
-                  "completion": "success", "ending": "气闸开启，你浮出水面。"},
-                 {"id": "wrong", "label": "推开变形的舱门（走错）", "ticks": [1, 2, 3, 4, 5, 6],
-                  "completion": "failure", "ending": "舱门卡死，氧气耗尽。观测站沉入黑暗。"},
-             ]},
-        ],
-    },
-}
+# 决策剧本不在这里硬编码——它在副本自己的 instance.json 的 `decisions` 字段里。
+# 加一个可玩副本 = 写一个 JSON，不改本文件。scripts() 从磁盘只读加载。
+def instance_ids():
+    base = ROOT / "content" / "instances"
+    return sorted(p.name for p in base.iterdir()
+                  if p.is_dir() and (p / "instance.json").is_file()
+                  and "decisions" in (json.loads((p / "instance.json").read_text(encoding="utf-8")) or {}))
+
+
+def scripts():
+    """从每个副本的 instance.json 读 decisions，供浏览器渲染决策面板。"""
+    return {iid: {"decisions": json.loads(
+        (ROOT / "content" / "instances" / iid / "instance.json").read_text(encoding="utf-8")
+    )["decisions"]} for iid in instance_ids()}
+
 
 STATE = {"engine": None, "registry": None, "runs": []}
 
@@ -76,28 +67,30 @@ class SimpleHooks:
         self.rejections.append((code, detail))
 
 
-def axes_after_events(instance, ticks):
-    """按选中 tick 顺序累计轴 delta（游戏侧局部状态，不写账本、不改 loader）。"""
-    axes = copy.deepcopy(instance.get("axes") or {})
-    events = {e["tick"]: e for e in instance.get("events", [])}
+def snapshots_for_ticks(instance, ticks):
+    """用 loader.apply_event 取每个 tick 的单 tick 快照（与渲染帧同一语义）。
+
+    不再在引擎外累计 delta——loader 每次从原始 axes 重算，终态 tick 的快照
+    就是该副本声明的终态轴值（completion_basis 里的口径）。未声明轴/非整数
+    由 loader 校验并抛错，不在本层静默补 0。
+    """
     used = []
     for tick in ticks:
-        ev = events.get(tick)
-        if ev is None:
-            continue
-        axis = ev["axis"]
-        axes[axis] = axes.get(axis, 0) + ev["delta"]
+        axes, axis = loader.apply_event(instance, tick=tick)
+        ev = next(e for e in instance.get("events", []) if e.get("tick") == tick)
         used.append({"tick": tick, "kind": ev["kind"], "label": ev["label"],
-                     "axis": axis, "delta": ev["delta"], "axes_after": copy.deepcopy(axes)})
-    return axes, used
+                     "axis": axis, "delta": ev["delta"], "axes_after": axes})
+    return used
 
 
 def play(instance_id, option_id, run_id):
-    script = SCRIPTS.get(instance_id)
-    if not script:
-        raise ValueError("unknown_instance:" + instance_id)
+    path = ROOT / "content" / "instances" / instance_id
+    inst = loader.load(path / "instance.json")
+    decisions = inst.get("decisions")
+    if not decisions:
+        raise ValueError("no_decisions:" + instance_id)
     chosen = None
-    for decision in script["decisions"]:
+    for decision in decisions:
         for option in decision["options"]:
             if option["id"] == option_id:
                 chosen = (decision, option)
@@ -105,14 +98,15 @@ def play(instance_id, option_id, run_id):
         raise ValueError("unknown_option:" + option_id)
 
     decision, option = chosen
-    path = ROOT / "content" / "instances" / instance_id
-    inst = loader.load(path / "instance.json")
     original = json.loads((path / "settlement.json").read_text(encoding="utf-8"))
-    axes, used = axes_after_events(inst, option["ticks"])
+    used = snapshots_for_ticks(inst, option["ticks"])
 
-    # 结算轴：副本声明的 volume 是理论最高分；玩家终态轴值作为 score。
+    # 终态轴值 = 本路径最后一个 tick 的单 tick 快照（不是累计）；
+    # 结算轴名由副本声明的 score_axis 给出——本层不写死任何轴名字面量。
     volume = inst["settlement_evidence"]["volume"]
-    score = max(0, min(volume, axes.get("closure", axes.get("escape", volume))))
+    score_axis = decision["score_axis"]
+    final_axes = used[-1]["axes_after"] if used else (inst.get("axes") or {})
+    score = max(0, min(volume, final_axes.get(score_axis, 0)))
     completion = option["completion"]
 
     mf = copy.deepcopy(original)
@@ -138,7 +132,7 @@ def play(instance_id, option_id, run_id):
         "decision": decision["id"], "option": option_id,
         "ending": option["ending"], "completion": completion,
         "score": score, "volume": volume,
-        "steps": used, "axes_final": axes,
+        "steps": used, "axes_final": final_axes,
         "credits_before": before, "credits_after": after,
         "delta": after - before,
         "sha_before": sha_before, "sha_after": sha_after,
@@ -177,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {"credits": STATE["engine"].ledger().as_dict()["credits"],
                              "runs": STATE["runs"]})
         elif path == "/api/scripts":
-            self._json(200, SCRIPTS)
+            self._json(200, scripts())
         elif path.startswith("/tools/") or path.startswith("/evidence/"):
             self._static(path.lstrip("/"))
         else:

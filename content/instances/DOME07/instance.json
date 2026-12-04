@@ -14,6 +14,19 @@
   ],
   "render_profile": "3d",
   "asset_ids": [],
+  "decisions": [
+    {
+      "id": "bulkhead",
+      "prompt": "第三层进水，前方两条舱门：一条通向维修竖井，一条已经变形。",
+      "score_axis": "escape",
+      "options": [
+        {"id": "right", "label": "走完好的舱门，继续上升", "ticks": [1, 2, 3, 4, 5, 7],
+         "completion": "success", "ending": "气闸开启，你浮出水面。"},
+        {"id": "wrong", "label": "推开变形的舱门（走错）", "ticks": [1, 2, 3, 4, 5, 6],
+         "completion": "failure", "ending": "舱门卡死，氧气耗尽。观测站沉入黑暗。"}
+      ]
+    }
+  ],
   "settlement_evidence": {
     "volume": 80,
     "completion_basis": "终态 tick=surface_airlock；score=escape(终态快照)；满额 escape=80=volume；作者侧门控：任一快照 oxygen<=0 时不得触发 surface_airlock，按未完成结算"

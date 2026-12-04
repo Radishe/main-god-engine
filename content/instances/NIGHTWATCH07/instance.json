@@ -14,6 +14,19 @@
   ],
   "render_profile": "graffiti",
   "asset_ids": [],
+  "decisions": [
+    {
+      "id": "false_call",
+      "prompt": "门外有人喊你的名字——那名字不在名单上。你怎么办？",
+      "score_axis": "closure",
+      "options": [
+        {"id": "ignore", "label": "不应答，继续核对名单", "ticks": [1, 2, 3, 5, 6],
+         "completion": "success", "ending": "你在名单第四行画了圈。清晨，那一行空了。"},
+        {"id": "answer", "label": "应答那个名字（违规）", "ticks": [1, 2, 3, 4],
+         "completion": "failure", "ending": "你回应了不该回应的名字。名单上的你被替换了。"}
+      ]
+    }
+  ],
   "settlement_evidence": {
     "volume": 100,
     "completion_basis": "终态 tick=name_replacer；score=closure(终态快照)；满额 closure=100=volume；触发 false_call 则不得指认，closure 停在 20 → rate 0.20 → E 档"
