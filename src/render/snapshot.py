@@ -9,7 +9,8 @@ import copy
 
 # 帧 DTO 只携带呈现所需字段：无账本、无结算、无 payout 任何字段。
 _FRAME_KEYS = ("instance_id", "instance_type", "tick", "profile", "renderer_id",
-               "view", "axis", "delta", "axes_before", "axes_after", "event")
+               "view", "axis", "delta", "axes_before", "axes_after", "event",
+               "scene_script")
 
 
 def build_frame(instance, meta, tick, axis, delta, event):
@@ -39,6 +40,9 @@ def build_frame(instance, meta, tick, axis, delta, event):
         "axes_before": copy.deepcopy(instance.get("axes") or {}),
         "axes_after": copy.deepcopy(instance.get("axes") or {}),
         "event": ev,
+        # D29: the scene script is instance data, carried into the frame so
+        # scene builders read declarations instead of hardcoded axis/event names.
+        "scene_script": copy.deepcopy(instance.get("scene_script")),
     }
     # 应用本 tick 的增量到 after 快照（与 loader 的单 tick 快照语义一致）。
     if axis in frame["axes_after"]:

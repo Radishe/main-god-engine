@@ -1,0 +1,13 @@
+{
+  "$comment": "D29: concrete instance axis names. Single source of truth for invariant I2 — engine core, render layer and tools must not hardcode these as string literals. Axis names belong to instance.json data (D15). Add a name here only when a shipped instance declares it.",
+  "version": 1,
+  "source": "content/instances/*/instance.json axes keys",
+  "axis_names": [
+    "hp", "atk", "def", "health", "hunger", "stamina",
+    "trust", "standing", "obligation",
+    "closure", "clue", "testimony", "breach",
+    "escape", "oxygen", "bulkheads", "depth"
+  ],
+  "scan_roots": ["src/core", "src/render", "tools"],
+  "note": "I2 scans quoted literals only ('name' / \"name\") in these roots. Role keys in scene_script bindings use neutral names (progress/alarm/evidence/air/level/doors) to avoid colliding with axis names."
+}

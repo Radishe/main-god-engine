@@ -28,6 +28,57 @@
         "event": {
           "kind": "read_list",
           "label": "宣读第七夜值守名单，确认前三行"
+        },
+        "scene_script": {
+          "kind": "archive_scene",
+          "title": "第七夜值守名单 · 档案局夜班室",
+          "bindings": {
+            "progress": {
+              "axis": "closure",
+              "max": 100
+            },
+            "alarm": {
+              "axis": "breach",
+              "max": 1
+            },
+            "evidence": {
+              "axis": "clue",
+              "max": 5
+            }
+          },
+          "notes": {
+            "read_list": [
+              -2.4,
+              1.6
+            ],
+            "collect_clue": [
+              -0.8,
+              1.6
+            ],
+            "cross_examine": [
+              0.8,
+              1.6
+            ],
+            "false_call": [
+              2.4,
+              1.6
+            ],
+            "isolate": [
+              0.0,
+              0.2
+            ],
+            "name_replacer": [
+              0.0,
+              -1.2
+            ]
+          },
+          "note_alarm": "false_call",
+          "cues": {
+            "testimony_line": [
+              "cross_examine",
+              "isolate"
+            ]
+          }
         }
       },
       "scene": {
@@ -77,7 +128,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": true,
             "label": "read_list",
             "text": "宣读第七夜值守名单，确认前三行"
@@ -95,7 +145,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "collect_clue",
             "text": null
@@ -113,7 +162,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "cross_examine",
             "text": null
@@ -131,7 +179,6 @@
               -1.45
             ],
             "color": "#E24B4A",
-            "opacity": 0.12,
             "highlight": false,
             "label": "false_call",
             "text": null
@@ -149,7 +196,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "isolate",
             "text": null
@@ -167,7 +213,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "name_replacer",
             "text": null
@@ -193,7 +238,7 @@
             "id": "closure_bar",
             "type": "box",
             "size": [
-              2.5,
+              4.8999999999999995,
               0.25,
               0.5
             ],
@@ -278,6 +323,57 @@
         "event": {
           "kind": "collect_clue",
           "label": "档案柜夹层找到一张旧值班表，第三行不是同一个名字"
+        },
+        "scene_script": {
+          "kind": "archive_scene",
+          "title": "第七夜值守名单 · 档案局夜班室",
+          "bindings": {
+            "progress": {
+              "axis": "closure",
+              "max": 100
+            },
+            "alarm": {
+              "axis": "breach",
+              "max": 1
+            },
+            "evidence": {
+              "axis": "clue",
+              "max": 5
+            }
+          },
+          "notes": {
+            "read_list": [
+              -2.4,
+              1.6
+            ],
+            "collect_clue": [
+              -0.8,
+              1.6
+            ],
+            "cross_examine": [
+              0.8,
+              1.6
+            ],
+            "false_call": [
+              2.4,
+              1.6
+            ],
+            "isolate": [
+              0.0,
+              0.2
+            ],
+            "name_replacer": [
+              0.0,
+              -1.2
+            ]
+          },
+          "note_alarm": "false_call",
+          "cues": {
+            "testimony_line": [
+              "cross_examine",
+              "isolate"
+            ]
+          }
         }
       },
       "scene": {
@@ -327,7 +423,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "read_list",
             "text": null
@@ -345,7 +440,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": true,
             "label": "collect_clue",
             "text": "档案柜夹层找到一张旧值班表，第三行不是同一个名字"
@@ -363,7 +457,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "cross_examine",
             "text": null
@@ -381,7 +474,6 @@
               -1.45
             ],
             "color": "#E24B4A",
-            "opacity": 0.12,
             "highlight": false,
             "label": "false_call",
             "text": null
@@ -399,7 +491,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "isolate",
             "text": null
@@ -417,7 +508,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "name_replacer",
             "text": null
@@ -443,7 +533,7 @@
             "id": "closure_bar",
             "type": "box",
             "size": [
-              1.4285714285714286,
+              2.8000000000000003,
               0.25,
               0.5
             ],
@@ -528,6 +618,57 @@
         "event": {
           "kind": "cross_examine",
           "label": "交叉比对两名职员证词，锁定矛盾"
+        },
+        "scene_script": {
+          "kind": "archive_scene",
+          "title": "第七夜值守名单 · 档案局夜班室",
+          "bindings": {
+            "progress": {
+              "axis": "closure",
+              "max": 100
+            },
+            "alarm": {
+              "axis": "breach",
+              "max": 1
+            },
+            "evidence": {
+              "axis": "clue",
+              "max": 5
+            }
+          },
+          "notes": {
+            "read_list": [
+              -2.4,
+              1.6
+            ],
+            "collect_clue": [
+              -0.8,
+              1.6
+            ],
+            "cross_examine": [
+              0.8,
+              1.6
+            ],
+            "false_call": [
+              2.4,
+              1.6
+            ],
+            "isolate": [
+              0.0,
+              0.2
+            ],
+            "name_replacer": [
+              0.0,
+              -1.2
+            ]
+          },
+          "note_alarm": "false_call",
+          "cues": {
+            "testimony_line": [
+              "cross_examine",
+              "isolate"
+            ]
+          }
         }
       },
       "scene": {
@@ -577,7 +718,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "read_list",
             "text": null
@@ -595,7 +735,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "collect_clue",
             "text": null
@@ -613,7 +752,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": true,
             "label": "cross_examine",
             "text": "交叉比对两名职员证词，锁定矛盾"
@@ -631,7 +769,6 @@
               -1.45
             ],
             "color": "#E24B4A",
-            "opacity": 0.12,
             "highlight": false,
             "label": "false_call",
             "text": null
@@ -649,7 +786,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "isolate",
             "text": null
@@ -667,7 +803,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "name_replacer",
             "text": null
@@ -709,7 +844,7 @@
             "id": "closure_bar",
             "type": "box",
             "size": [
-              3.9285714285714284,
+              7.700000000000001,
               0.25,
               0.5
             ],
@@ -794,6 +929,57 @@
         "event": {
           "kind": "false_call",
           "label": "门外有人喊名单外的名字（违规支线）"
+        },
+        "scene_script": {
+          "kind": "archive_scene",
+          "title": "第七夜值守名单 · 档案局夜班室",
+          "bindings": {
+            "progress": {
+              "axis": "closure",
+              "max": 100
+            },
+            "alarm": {
+              "axis": "breach",
+              "max": 1
+            },
+            "evidence": {
+              "axis": "clue",
+              "max": 5
+            }
+          },
+          "notes": {
+            "read_list": [
+              -2.4,
+              1.6
+            ],
+            "collect_clue": [
+              -0.8,
+              1.6
+            ],
+            "cross_examine": [
+              0.8,
+              1.6
+            ],
+            "false_call": [
+              2.4,
+              1.6
+            ],
+            "isolate": [
+              0.0,
+              0.2
+            ],
+            "name_replacer": [
+              0.0,
+              -1.2
+            ]
+          },
+          "note_alarm": "false_call",
+          "cues": {
+            "testimony_line": [
+              "cross_examine",
+              "isolate"
+            ]
+          }
         }
       },
       "scene": {
@@ -843,7 +1029,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "read_list",
             "text": null
@@ -861,7 +1046,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "collect_clue",
             "text": null
@@ -879,7 +1063,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "cross_examine",
             "text": null
@@ -897,7 +1080,6 @@
               -1.45
             ],
             "color": "#E24B4A",
-            "opacity": 0.95,
             "highlight": true,
             "label": "false_call",
             "text": "门外有人喊名单外的名字（违规支线）"
@@ -915,7 +1097,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "isolate",
             "text": null
@@ -933,7 +1114,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "name_replacer",
             "text": null
@@ -976,7 +1156,7 @@
             "id": "closure_bar",
             "type": "box",
             "size": [
-              1.4285714285714286,
+              2.8000000000000003,
               0.25,
               0.5
             ],
@@ -1061,6 +1241,57 @@
         "event": {
           "kind": "isolate",
           "label": "隔离第三名证词，确认替换者"
+        },
+        "scene_script": {
+          "kind": "archive_scene",
+          "title": "第七夜值守名单 · 档案局夜班室",
+          "bindings": {
+            "progress": {
+              "axis": "closure",
+              "max": 100
+            },
+            "alarm": {
+              "axis": "breach",
+              "max": 1
+            },
+            "evidence": {
+              "axis": "clue",
+              "max": 5
+            }
+          },
+          "notes": {
+            "read_list": [
+              -2.4,
+              1.6
+            ],
+            "collect_clue": [
+              -0.8,
+              1.6
+            ],
+            "cross_examine": [
+              0.8,
+              1.6
+            ],
+            "false_call": [
+              2.4,
+              1.6
+            ],
+            "isolate": [
+              0.0,
+              0.2
+            ],
+            "name_replacer": [
+              0.0,
+              -1.2
+            ]
+          },
+          "note_alarm": "false_call",
+          "cues": {
+            "testimony_line": [
+              "cross_examine",
+              "isolate"
+            ]
+          }
         }
       },
       "scene": {
@@ -1110,7 +1341,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "read_list",
             "text": null
@@ -1128,7 +1358,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "collect_clue",
             "text": null
@@ -1146,7 +1375,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "cross_examine",
             "text": null
@@ -1164,7 +1392,6 @@
               -1.45
             ],
             "color": "#E24B4A",
-            "opacity": 0.95,
             "highlight": false,
             "label": "false_call",
             "text": null
@@ -1182,7 +1409,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": true,
             "label": "isolate",
             "text": "隔离第三名证词，确认替换者"
@@ -1200,7 +1426,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.12,
             "highlight": false,
             "label": "name_replacer",
             "text": null
@@ -1242,7 +1467,7 @@
             "id": "closure_bar",
             "type": "box",
             "size": [
-              5.714285714285714,
+              11.200000000000001,
               0.25,
               0.5
             ],
@@ -1327,6 +1552,57 @@
         "event": {
           "kind": "name_replacer",
           "label": "指认替换者并封存名单，结案"
+        },
+        "scene_script": {
+          "kind": "archive_scene",
+          "title": "第七夜值守名单 · 档案局夜班室",
+          "bindings": {
+            "progress": {
+              "axis": "closure",
+              "max": 100
+            },
+            "alarm": {
+              "axis": "breach",
+              "max": 1
+            },
+            "evidence": {
+              "axis": "clue",
+              "max": 5
+            }
+          },
+          "notes": {
+            "read_list": [
+              -2.4,
+              1.6
+            ],
+            "collect_clue": [
+              -0.8,
+              1.6
+            ],
+            "cross_examine": [
+              0.8,
+              1.6
+            ],
+            "false_call": [
+              2.4,
+              1.6
+            ],
+            "isolate": [
+              0.0,
+              0.2
+            ],
+            "name_replacer": [
+              0.0,
+              -1.2
+            ]
+          },
+          "note_alarm": "false_call",
+          "cues": {
+            "testimony_line": [
+              "cross_examine",
+              "isolate"
+            ]
+          }
         }
       },
       "scene": {
@@ -1376,7 +1652,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "read_list",
             "text": null
@@ -1394,7 +1669,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "collect_clue",
             "text": null
@@ -1412,7 +1686,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "cross_examine",
             "text": null
@@ -1430,7 +1703,6 @@
               -1.45
             ],
             "color": "#E24B4A",
-            "opacity": 0.95,
             "highlight": false,
             "label": "false_call",
             "text": null
@@ -1448,7 +1720,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": false,
             "label": "isolate",
             "text": null
@@ -1466,7 +1737,6 @@
               -1.45
             ],
             "color": "#FAC775",
-            "opacity": 0.95,
             "highlight": true,
             "label": "name_replacer",
             "text": "指认替换者并封存名单，结案"
@@ -1492,7 +1762,7 @@
             "id": "closure_bar",
             "type": "box",
             "size": [
-              7.142857142857143,
+              14.0,
               0.25,
               0.5
             ],

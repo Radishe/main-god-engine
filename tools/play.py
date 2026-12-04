@@ -61,8 +61,15 @@ def write_json(path, payload):
 
 
 def run_validation_cli(manifest_path):
+    # D29: the validation CLI path comes from config/paths.json (single truth
+    # source), not a hardcoded string in this tool.
+    paths = json.loads((ROOT / "config" / "paths.json").read_text(encoding="utf-8"))
+    cli = paths["validation_cli"]
+    target = Path(cli)
+    if not target.is_absolute():
+        target = ROOT / target
     proc = subprocess.run(
-        [sys.executable, str(ROOT / "tools" / "validate.py"), str(manifest_path)],
+        [sys.executable, str(target), str(manifest_path)],
         cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8")
     return proc.returncode, ((proc.stdout or "") + (proc.stderr or "")).strip()
 

@@ -14,6 +14,20 @@
   ],
   "render_profile": "3d",
   "asset_ids": [],
+  "scene_script": {
+    "kind": "dome_scene",
+    "title": "穹顶七层 · 海下观测站剖面",
+    "bindings": {
+      "air":     {"axis": "oxygen",    "max": 100},
+      "level":   {"axis": "depth",     "max": 7},
+      "doors":   {"axis": "bulkheads", "max": 7},
+      "progress":{"axis": "escape",    "max": 80}
+    },
+    "cues": {
+      "door_highlight": ["flood_level3", "reroute", "wrong_turn"],
+      "airlock_open": "surface_airlock"
+    }
+  },
   "decisions": [
     {
       "id": "bulkhead",

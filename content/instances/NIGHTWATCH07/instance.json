@@ -3,27 +3,140 @@
   "instance_id": "NIGHTWATCH07",
   "instance_type": "rule_horror_deduction",
   "scene_tag": "peaceful",
-  "axes": {"closure": 20, "clue": 3, "testimony": 0, "breach": 0},
+  "axes": {
+    "closure": 20,
+    "clue": 3,
+    "testimony": 0,
+    "breach": 0
+  },
   "events": [
-    {"tick": 1, "kind": "read_list",     "axis": "closure", "delta": 15, "label": "宣读第七夜值守名单，确认前三行"},
-    {"tick": 2, "kind": "collect_clue",  "axis": "clue",     "delta": 2,  "label": "档案柜夹层找到一张旧值班表，第三行不是同一个名字"},
-    {"tick": 3, "kind": "cross_examine", "axis": "closure", "delta": 35, "label": "交叉比对两名职员证词，锁定矛盾"},
-    {"tick": 4, "kind": "false_call",    "axis": "breach",   "delta": 1,  "label": "门外有人喊名单外的名字（违规支线）"},
-    {"tick": 5, "kind": "isolate",       "axis": "closure", "delta": 60, "label": "隔离第三名证词，确认替换者"},
-    {"tick": 6, "kind": "name_replacer", "axis": "closure", "delta": 80, "label": "指认替换者并封存名单，结案"}
+    {
+      "tick": 1,
+      "kind": "read_list",
+      "axis": "closure",
+      "delta": 15,
+      "label": "宣读第七夜值守名单，确认前三行"
+    },
+    {
+      "tick": 2,
+      "kind": "collect_clue",
+      "axis": "clue",
+      "delta": 2,
+      "label": "档案柜夹层找到一张旧值班表，第三行不是同一个名字"
+    },
+    {
+      "tick": 3,
+      "kind": "cross_examine",
+      "axis": "closure",
+      "delta": 35,
+      "label": "交叉比对两名职员证词，锁定矛盾"
+    },
+    {
+      "tick": 4,
+      "kind": "false_call",
+      "axis": "breach",
+      "delta": 1,
+      "label": "门外有人喊名单外的名字（违规支线）"
+    },
+    {
+      "tick": 5,
+      "kind": "isolate",
+      "axis": "closure",
+      "delta": 60,
+      "label": "隔离第三名证词，确认替换者"
+    },
+    {
+      "tick": 6,
+      "kind": "name_replacer",
+      "axis": "closure",
+      "delta": 80,
+      "label": "指认替换者并封存名单，结案"
+    }
   ],
   "render_profile": "graffiti",
   "asset_ids": [],
+  "scene_script": {
+    "kind": "archive_scene",
+    "title": "第七夜值守名单 · 档案局夜班室",
+    "bindings": {
+      "progress": {
+        "axis": "closure",
+        "max": 100
+      },
+      "alarm": {
+        "axis": "breach",
+        "max": 1
+      },
+      "evidence": {
+        "axis": "clue",
+        "max": 5
+      }
+    },
+    "notes": {
+      "read_list": [
+        -2.4,
+        1.6
+      ],
+      "collect_clue": [
+        -0.8,
+        1.6
+      ],
+      "cross_examine": [
+        0.8,
+        1.6
+      ],
+      "false_call": [
+        2.4,
+        1.6
+      ],
+      "isolate": [
+        0.0,
+        0.2
+      ],
+      "name_replacer": [
+        0.0,
+        -1.2
+      ]
+    },
+    "note_alarm": "false_call",
+    "cues": {
+      "testimony_line": [
+        "cross_examine",
+        "isolate"
+      ]
+    }
+  },
   "decisions": [
     {
       "id": "false_call",
       "prompt": "门外有人喊你的名字——那名字不在名单上。你怎么办？",
       "score_axis": "closure",
       "options": [
-        {"id": "ignore", "label": "不应答，继续核对名单", "ticks": [1, 2, 3, 5, 6],
-         "completion": "success", "ending": "你在名单第四行画了圈。清晨，那一行空了。"},
-        {"id": "answer", "label": "应答那个名字（违规）", "ticks": [1, 2, 3, 4],
-         "completion": "failure", "ending": "你回应了不该回应的名字。名单上的你被替换了。"}
+        {
+          "id": "ignore",
+          "label": "不应答，继续核对名单",
+          "ticks": [
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "completion": "success",
+          "ending": "你在名单第四行画了圈。清晨，那一行空了。"
+        },
+        {
+          "id": "answer",
+          "label": "应答那个名字（违规）",
+          "ticks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "completion": "failure",
+          "ending": "你回应了不该回应的名字。名单上的你被替换了。"
+        }
       ]
     }
   ],

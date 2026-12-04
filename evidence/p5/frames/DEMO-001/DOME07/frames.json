@@ -28,6 +28,36 @@
         "event": {
           "kind": "map_bulkheads",
           "label": "对照舱门编号图，排出唯一通路"
+        },
+        "scene_script": {
+          "kind": "dome_scene",
+          "title": "穹顶七层 · 海下观测站剖面",
+          "bindings": {
+            "air": {
+              "axis": "oxygen",
+              "max": 100
+            },
+            "level": {
+              "axis": "depth",
+              "max": 7
+            },
+            "doors": {
+              "axis": "bulkheads",
+              "max": 7
+            },
+            "progress": {
+              "axis": "escape",
+              "max": 80
+            }
+          },
+          "cues": {
+            "door_highlight": [
+              "flood_level3",
+              "reroute",
+              "wrong_turn"
+            ],
+            "airlock_open": "surface_airlock"
+          }
         }
       },
       "scene": {
@@ -337,7 +367,7 @@
             "type": "box",
             "size": [
               0.4,
-              7.0,
+              1.4,
               0.4
             ],
             "position": [
@@ -421,6 +451,36 @@
         "event": {
           "kind": "flood_level3",
           "label": "第三层进水，绕行消耗氧气"
+        },
+        "scene_script": {
+          "kind": "dome_scene",
+          "title": "穹顶七层 · 海下观测站剖面",
+          "bindings": {
+            "air": {
+              "axis": "oxygen",
+              "max": 100
+            },
+            "level": {
+              "axis": "depth",
+              "max": 7
+            },
+            "doors": {
+              "axis": "bulkheads",
+              "max": 7
+            },
+            "progress": {
+              "axis": "escape",
+              "max": 80
+            }
+          },
+          "cues": {
+            "door_highlight": [
+              "flood_level3",
+              "reroute",
+              "wrong_turn"
+            ],
+            "airlock_open": "surface_airlock"
+          }
         }
       },
       "scene": {
@@ -730,7 +790,7 @@
             "type": "box",
             "size": [
               0.4,
-              3.0,
+              0.6,
               0.4
             ],
             "position": [
@@ -814,6 +874,36 @@
         "event": {
           "kind": "ascend_shaft",
           "label": "经维修竖井上升三层"
+        },
+        "scene_script": {
+          "kind": "dome_scene",
+          "title": "穹顶七层 · 海下观测站剖面",
+          "bindings": {
+            "air": {
+              "axis": "oxygen",
+              "max": 100
+            },
+            "level": {
+              "axis": "depth",
+              "max": 7
+            },
+            "doors": {
+              "axis": "bulkheads",
+              "max": 7
+            },
+            "progress": {
+              "axis": "escape",
+              "max": 80
+            }
+          },
+          "cues": {
+            "door_highlight": [
+              "flood_level3",
+              "reroute",
+              "wrong_turn"
+            ],
+            "airlock_open": "surface_airlock"
+          }
         }
       },
       "scene": {
@@ -1123,7 +1213,7 @@
             "type": "box",
             "size": [
               0.4,
-              3.0,
+              0.6,
               0.4
             ],
             "position": [
@@ -1207,6 +1297,36 @@
         "event": {
           "kind": "reroute",
           "label": "改道 B4 舱门，确认上层气闸"
+        },
+        "scene_script": {
+          "kind": "dome_scene",
+          "title": "穹顶七层 · 海下观测站剖面",
+          "bindings": {
+            "air": {
+              "axis": "oxygen",
+              "max": 100
+            },
+            "level": {
+              "axis": "depth",
+              "max": 7
+            },
+            "doors": {
+              "axis": "bulkheads",
+              "max": 7
+            },
+            "progress": {
+              "axis": "escape",
+              "max": 80
+            }
+          },
+          "cues": {
+            "door_highlight": [
+              "flood_level3",
+              "reroute",
+              "wrong_turn"
+            ],
+            "airlock_open": "surface_airlock"
+          }
         }
       },
       "scene": {
@@ -1516,7 +1636,7 @@
             "type": "box",
             "size": [
               0.4,
-              10.0,
+              2.0,
               0.4
             ],
             "position": [
@@ -1600,6 +1720,36 @@
         "event": {
           "kind": "seal_bulkhead",
           "label": "封闭三道失效隔舱"
+        },
+        "scene_script": {
+          "kind": "dome_scene",
+          "title": "穹顶七层 · 海下观测站剖面",
+          "bindings": {
+            "air": {
+              "axis": "oxygen",
+              "max": 100
+            },
+            "level": {
+              "axis": "depth",
+              "max": 7
+            },
+            "doors": {
+              "axis": "bulkheads",
+              "max": 7
+            },
+            "progress": {
+              "axis": "escape",
+              "max": 80
+            }
+          },
+          "cues": {
+            "door_highlight": [
+              "flood_level3",
+              "reroute",
+              "wrong_turn"
+            ],
+            "airlock_open": "surface_airlock"
+          }
         }
       },
       "scene": {
@@ -1909,7 +2059,7 @@
             "type": "box",
             "size": [
               0.4,
-              3.0,
+              0.6,
               0.4
             ],
             "position": [
@@ -1993,6 +2143,36 @@
         "event": {
           "kind": "wrong_turn",
           "label": "走错舱门，氧气耗尽（死亡支线）"
+        },
+        "scene_script": {
+          "kind": "dome_scene",
+          "title": "穹顶七层 · 海下观测站剖面",
+          "bindings": {
+            "air": {
+              "axis": "oxygen",
+              "max": 100
+            },
+            "level": {
+              "axis": "depth",
+              "max": 7
+            },
+            "doors": {
+              "axis": "bulkheads",
+              "max": 7
+            },
+            "progress": {
+              "axis": "escape",
+              "max": 80
+            }
+          },
+          "cues": {
+            "door_highlight": [
+              "flood_level3",
+              "reroute",
+              "wrong_turn"
+            ],
+            "airlock_open": "surface_airlock"
+          }
         }
       },
       "scene": {
@@ -2302,7 +2482,7 @@
             "type": "box",
             "size": [
               0.4,
-              3.0,
+              0.6,
               0.4
             ],
             "position": [
@@ -2386,6 +2566,36 @@
         "event": {
           "kind": "surface_airlock",
           "label": "抵达水面气闸，开舱脱险"
+        },
+        "scene_script": {
+          "kind": "dome_scene",
+          "title": "穹顶七层 · 海下观测站剖面",
+          "bindings": {
+            "air": {
+              "axis": "oxygen",
+              "max": 100
+            },
+            "level": {
+              "axis": "depth",
+              "max": 7
+            },
+            "doors": {
+              "axis": "bulkheads",
+              "max": 7
+            },
+            "progress": {
+              "axis": "escape",
+              "max": 80
+            }
+          },
+          "cues": {
+            "door_highlight": [
+              "flood_level3",
+              "reroute",
+              "wrong_turn"
+            ],
+            "airlock_open": "surface_airlock"
+          }
         }
       },
       "scene": {
@@ -2695,7 +2905,7 @@
             "type": "box",
             "size": [
               0.4,
-              20.0,
+              4.0,
               0.4
             ],
             "position": [

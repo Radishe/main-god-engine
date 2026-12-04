@@ -51,4 +51,5 @@ def scene_from_frame(frame):
 def scene_bounds(bars):
     """给 3D 相机用的场景包围盒（按柱数等距排布）。"""
     count = max(len(bars), 1)
-    return {"width": round(count * 1.8, 2), "depth": 2.4, "max_height": round(_BASE_HEIGHT + _CAP, 2)}
+    return {"width": round(count * 1.8, 2), "scene_depth": 2.4,
+            "max_height": round(_BASE_HEIGHT + _CAP, 2)}

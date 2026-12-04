@@ -438,16 +438,28 @@ def write_path_overlaps(pkgs):
     return pairs
 
 
-def _scan_engine_axis_literals(core_dir):
-    """I2: engine core must not contain concrete instance axis names."""
-    forbidden = ("hp", "atk", "def", "health", "hunger", "stamina")
+def _scan_engine_axis_literals(roots):
+    """I2: engine/render/tools must not hardcode concrete instance axis names.
+
+    D29: the axis-name list comes from gates/stubs/axis_names.json (single
+    source of truth) and the scan covers all shipped code roots, not just
+    src/core. Axis names belong to instance.json data (D15).
+    """
+    stub = PROJECT_ROOT / "gates" / "stubs" / "axis_names.json"
+    cfg = json.loads(stub.read_text(encoding="utf-8"))
+    forbidden = tuple(cfg["axis_names"])
     hits = []
-    for path in core_dir.glob("*.py"):
-        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            code = line.split("#", 1)[0]
-            for axis in forbidden:
-                if "'%s'" % axis in code or '"%s"' % axis in code:
-                    hits.append("%s:%d:%s" % (path.name, lineno, axis))
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for path in sorted(root.rglob("*.py")):
+            if "__pycache__" in path.parts or "vendor" in path.parts:
+                continue
+            for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                code = line.split("#", 1)[0]
+                for axis in forbidden:
+                    if "'%s'" % axis in code or '"%s"' % axis in code:
+                        hits.append("%s:%d:%s" % (path.relative_to(PROJECT_ROOT), lineno, axis))
     return hits
 
 
@@ -530,9 +542,15 @@ def invariants_report():
         rows.append(("I2", "PENDING", "引擎核心未落地，无属性名字面量可扫描"))
         rows.append(("I3", "PENDING", "引擎核心未落地，副本 import 扫描待激活"))
     else:
-        axis_hits = _scan_engine_axis_literals(core_dir)
+        # D29: scan all shipped code roots, with the axis-name list from stubs.
+        scan_roots = [PROJECT_ROOT / r for r in
+                      json.loads((PROJECT_ROOT / "gates" / "stubs" / "axis_names.json")
+                                 .read_text(encoding="utf-8"))["scan_roots"]]
+        axis_hits = _scan_engine_axis_literals(scan_roots)
         rows.append(("I2", "FAIL" if axis_hits else "PASS",
-                     "属性名字面量命中=%s" % (",".join(axis_hits) or "0")))
+                     "属性名字面量命中=%s (roots=%s)" % (
+                         ",".join(axis_hits) or "0",
+                         ",".join(r.name for r in scan_roots))))
         import_hits = _scan_instance_engine_imports()
         rows.append(("I3", "FAIL" if import_hits else "PASS",
                      "副本 import 引擎命中=%s" % (",".join(import_hits) or "0")))
@@ -694,10 +712,8 @@ def main():
             return 1
         return baseline_report(data, write=args.write_baseline)
 
-    if args.stage and args.stage not in ("s0", "s1", "s2", "s3", "s4", "sc", "si"):
-        print("unknown stage: %s" % args.stage)
-        print("GATE_EXIT: DENIED")
-        return 1
+    # D29: stage validity is decided by check(data, stage) against the manifest
+    # (single source of truth). No hardcoded stage whitelist here.
 
     try:
         data = load_manifest()
